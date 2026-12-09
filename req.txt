@@ -63,8 +63,19 @@ controlled, legible motion:
 - Prefer a small number of readable actions over rapid or competing motion.
 
 Do not default to photorealism, 3D, generic stock footage, unrelated
-illustration styles, or complex camera moves. Permit a different style only
-when the user explicitly requests it and record that override in the brief.
+illustration styles, or complex camera moves. Permit a different style (such as
+photorealistic AI character narrative ads modeled on
+`WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`) only when the user explicitly
+requests it and record that `style_override` in the brief.
+
+When `photorealistic-character-ai` mode is explicitly requested:
+- Preserve meelTe Orange (`#FEA711`) and Purple (`#743BAA`) in app UI,
+  wardrobe/lighting accents, and the branded end-card.
+- Lock recurring character appearance, wardrobe, accessories, and shop/home
+  setting across every shot.
+- Never allow an AI video model to invent small phone UI text, corner
+  watermarks/sparkles, or the meelTe logo; use clean reference keyframes or
+  deterministic post-production overlays for UI, captions, and the end-card.
 
 Brand palette:
 - Orange: #FEA711
@@ -149,6 +160,18 @@ Master 6-Reel Campaign Blueprints (25-Second Vertical 9:16 Social Series):
    - Focus: Managing ads from profile, editing prices in 2 taps, instant delete when sold out.
    - Core Visual: Baker putting "Sold Out" sticker on display; removing ad in 1 tap with no confusion.
 
+Photorealistic Character Narrative Ad Blueprint (25-34s Vertical 9:16, Explicit Override):
+- Reference: `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`.
+- Structure: 5-beat narrative (0-2s split-screen problem hook -> 2-11s peer
+  solution & meelTe app reveal -> 11-17s live app interaction demo -> 17-28s
+  customer discovery & counter handoff -> 28-34s purple/gold meelTe end-card).
+- Quality Upgrades Required Over Reference:
+  * Deterministic phone UI & end-card overlays (no garbled AI-rendered text).
+  * Zero AI generator corner watermarks or sparkles.
+  * 9:16 safe-area animated captions (Y: 1200-1360px) for muted autoplay.
+  * Conversational Hindi/Hinglish (or requested language) dialogue at 130-145 WPM
+    with -10dB to -14dB music ducking and crisp UI/handoff SFX.
+
 ===============================================================================
 4. MULTI-AGENT ARCHITECTURE
 ===============================================================================
@@ -229,9 +252,11 @@ Responsibilities:
 
 I. ILLUSTRATION & SCENE KEYFRAME GENERATOR
 Responsibilities:
-- Produce bespoke 9:16 vertical 2D commercial vector illustration keyframes
-  for each planned scene beat based on reference assets and brand rules.
-  (Canonical style standard: Warm Bakery Bag Exchange.png and image.png).
+- Produce bespoke 9:16 vertical keyframes for each planned scene beat based on
+  reference assets and brand rules: 2D commercial vector illustration by
+  default (`Warm Bakery Bag Exchange.png`, `image.png`), or photorealistic
+  character/reference keyframes when `style_override` (`photorealistic-character-ai`)
+  is explicitly recorded in the brief.
 - Maintain character continuity (wardrobe, facial features, hair, skin tone)
   and setting details across all scene assets.
 - Store scene image assets under outputs/<request_id>/scenes/scene-<N>.jpg.
@@ -320,6 +345,8 @@ A. VideoBrief
 - prohibited_elements
 - reference_assets
 - logo_asset (optional)
+- visual_style (`2d-vector-remotion` default | `photorealistic-character-ai` with explicit override)
+- dialogue_language (optional, e.g., Hindi/Hinglish, English)
 - style_override (optional)
 - user_preferences
 - approval_mode
@@ -470,6 +497,9 @@ Suggested prompt QA checklist:
 [ ] Character, props, setting, style, and screen direction remain consistent.
 [ ] Motion is readable and no shot contains contradictory directions.
 [ ] Orange and purple remain the dominant brand pair.
+[ ] Any non-2D style (`photorealistic-character-ai`) has an explicit recorded `style_override`.
+[ ] No AI-generated corner watermarks, sparkles, or garbled phone UI text appear; UI/captions/end-card use deterministic overlays or clean reference frames.
+[ ] Captions (when used) sit inside 9:16 safe areas (Y: 1200-1360px) for muted autoplay.
 [ ] Text is exact user-supplied copy or deliberately omitted.
 [ ] No unsupported offer, price, date, statistic, claim, or capability appears.
 [ ] Logo use relies on the supplied asset or is marked `logo pending`.

@@ -160,22 +160,29 @@ Use this blueprint **only** when the user explicitly requests a photorealistic A
 - **Language & Tone:** Warm, conversational Hindi/Hinglish (or requested regional language) dialogue spoken directly by the characters, paired with a crisp English or localized app-download CTA on the end-card.
 - **UI & Logo Integrity:** Video models struggle with small UI text and logos. Supply an image-to-video reference frame for phone screens (`Create Advertisement`, `meelTe Nearby Feed`) or composite deterministic UI/captions and the official `meelTe` logo in post-production (`remotion-project` / FFmpeg). Never ask the model to invent the `meelTe` logo.
 
-### Canonical 5-Beat Shot Structure (34s Example)
+### Canonical 5-Beat Shot Structure (25–34s)
 1. **Beat 1 — Split-Screen Problem Hook (0–2s):**
    - *Visual:* Vertical split screen. Left half: cool blue-lit industrial mega-warehouse with conveyor belts and towering racks. Right half: warm golden-lit local kirana/spice shop with Toddler Shopkeeper 1 looking worried.
    - *Dialogue:* Short relatable pain point (e.g., *"Bade warehouse se kaise ladenge hum?"*).
-2. **Beat 2 — Peer Solution & App Reveal (2–13s):**
+2. **Beat 2 — Peer Solution & App Reveal (2–11s):**
    - *Visual:* Cuts to full-frame warm shop. Toddler Partner/Friend steps in holding a smartphone displaying the purple `meelTe` app screen, reassuring Shopkeeper 1 with expressive hand gestures and smiles.
    - *Dialogue:* Conversational back-and-forth explaining the core meelTe benefit (e.g., distance-sorted nearby feed, zero fees, or instant menu scan).
-3. **Beat 3 — Live App Interaction Demo (13–18s):**
+3. **Beat 3 — Live App Interaction Demo (11–17s):**
    - *Visual:* Medium close-up of Toddler Shopkeeper 1 holding the phone, tapping through `Create Advertisement` → `meelTe Nearby Feed`, followed by a delighted chuckle as the offer goes live.
    - *SFX:* Crisp UI tap and positive notification chime.
-4. **Beat 4 — Customer Discovery & Counter Handoff (18–29s):**
+4. **Beat 4 — Customer Discovery & Counter Handoff (17–28s):**
    - *Visual:* Cuts to Toddler Shopper at home (kitchen shelf, noticing an empty jar) opening the `meelTe` app, then walking up to the local shop counter, showing the deal on her phone, and happily receiving the product from Toddler Shopkeeper 1 across the wooden counter.
    - *Dialogue:* Warm neighborhood exchange (e.g., *"Mohan bhaiya, aapka offer dekha..."* → *"Bilkul behen, yeh lijiye."*).
-5. **Beat 5 — Branded End-Card (29–34s):**
+5. **Beat 5 — Branded End-Card (28–34s):**
    - *Visual:* Deep `meelTe` purple (`#743BAA`) background with subtle golden/orange (`#FEA711`) light arcs and floating sparkles. Centered `meelTe` logo (supplied asset or `logo pending` zone), bold white `"Download meelTe"` headline, and official Google Play + App Store badges.
    - *Audio:* Upbeat music swell + clear CTA voiceover (*"Download the meelTe app, now available on Play Store and App Store."*).
+
+### "Better-Than-Reference" Quality Upgrades
+To surpass the baseline quality of `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`, every prompt package in this mode must enforce:
+- **Deterministic UI & End-Card (No Garbled AI Text):** Never let a video model invent phone UI labels (`Create Advertisement`, `meelTe Nearby Feed`, prices) or the end-card. Supply clean reference UI frames (`image-to-video`) or composite deterministic UI/end-card layers in post-production (`remotion-project` / FFmpeg).
+- **Zero AI Watermarks:** Explicitly include negative constraints against corner watermarks, generator sparkles, or distorted brand marks.
+- **Muted-Autoplay Captions:** Include 9:16 safe-area (`Y: 1200px–1360px`) animated captions for all Hindi/Hinglish and English lines so the story is 100% readable with sound off.
+- **Tighter Audio & Lip-Sync Pacing:** Keep dialogue at 130–145 WPM with `-10dB` to `-14dB` music ducking during speech and crisp motivated SFX at UI taps and handoffs.
 
 ---
 
@@ -190,11 +197,11 @@ Verify all checks before delivery:
 - [ ] Voiceover / character dialogue pacing fits comfortably within shot time windows (130–145 WPM).
 - [ ] Captions adhere to 9:16 platform safe zones (Y: 1200px – 1360px).
 - [ ] Deliverable status states plainly whether a video file was rendered or delivered as a prompt package + storyboard.
+- [ ] No AI generator watermarks, corner sparkles, or garbled AI-rendered phone UI text are permitted in prompts or deliverables.
 
 ---
 
-## 7. Rendering & Audio Execution
+## 7. Rendering & Post-Production Execution (Optional)
 
-* **Audio Synthesis:** Run `generate_voice.js` to synthesize neural speech via standard HTTPS streaming (with Windows native speech synthesis fallback).
-* **Remotion Video Rendering:** Execute `render_reel.bat` to compile 1080×1920 MP4 video at 30 fps directly to the project root.
-* **Browser Preview:** Execute `preview_reel.bat` to inspect compositions interactively in Remotion Studio at `http://localhost:3000`.
+* **Prompt Package (Default):** Deliver the QA-approved prompt package and shot plan under `outputs/<request_id>/`.
+* **Remotion Post-Production (`remotion-project/`):** When assembling overlays, animated captions, or deterministic `meelTe` end-cards, run Remotion Studio (`npx remotion studio`) or render via `npx remotion render` from `remotion-project/` (only when assets exist and rendering is requested).
