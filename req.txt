@@ -282,6 +282,20 @@ Default workflow:
    requested, call it as a separate optional step; otherwise stop at the prompt.
 10. Review a returned video only if an actual video asset is available.
 
+3-Step Hybrid Production Path (Photorealistic Character AI + Remotion, see `worflow.md`):
+- Step 1 (Prompt Package): Turn a user script/brief into a QA-checked
+  `photorealistic-character-ai` prompt package with locked character/setting
+  continuity, dialogue timings (130-145 WPM), and negative constraints banning
+  AI-rendered UI text, logos, and corner watermarks.
+- Step 2 (External AI Clips & App Capture): User generates raw character `.mp4`
+  clips in an external AI video tool (Veo, Kling, Runway, Sora; image-to-video
+  keyframes recommended) and places them plus any real meelTe app recording
+  into `remotion-project/public/clips/`.
+- Step 3 (Remotion Assembly & Export): Assemble clips in `remotion-project/`,
+  overlay 9:16 safe-area captions (Y: 1200-1360px), apply -10dB to -14dB music
+  ducking + SFX, append the deterministic #743BAA/#FEA711 meelTe end-card, and
+  export the final 1080x1920 MP4 via `npx remotion render`.
+
 Workflow rules:
 - The brief is the source of campaign facts; the brand file is the source of
   brand constraints.

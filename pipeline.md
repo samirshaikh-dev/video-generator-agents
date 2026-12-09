@@ -201,7 +201,10 @@ Verify all checks before delivery:
 
 ---
 
-## 7. Rendering & Post-Production Execution (Optional)
+## 7. 3-Step Hybrid Production & Post-Production Execution
 
-* **Prompt Package (Default):** Deliver the QA-approved prompt package and shot plan under `outputs/<request_id>/`.
-* **Remotion Post-Production (`remotion-project/`):** When assembling overlays, animated captions, or deterministic `meelTe` end-cards, run Remotion Studio (`npx remotion studio`) or render via `npx remotion render` from `remotion-project/` (only when assets exist and rendering is requested).
+See [`worflow.md`](worflow.md) for the complete end-to-end guide from a script (e.g., `script.md`) to a finished `9:16` MP4:
+
+1. **Step 1 — Script → QA-Checked Prompt Package (Default Deliverable):** Deliver the approved prompt package, locked character/wardrobe sheet, and shot plan under `outputs/<request_id>/` (with negative constraints forbidding AI-rendered phone UI text, logos, and corner watermarks).
+2. **Step 2 — External AI Clip Generation + App Capture:** Generate raw character `.mp4` clips externally (Veo / Kling / Runway / Sora, optionally via `9:16` image-to-video keyframes) and place them—along with any real `meelTe` app screen recording—into `remotion-project/public/clips/`.
+3. **Step 3 — Remotion Assembly, Captions, Mix & Export (`remotion-project/`):** Sequence clips to exact beat timings, overlay `9:16` safe-area captions (`Y: 1200–1360px`), mix music (`-10dB` to `-14dB` ducking) and SFX, append the deterministic `#743BAA`/`#FEA711` `meelTe` end-card, and render the final `1080×1920` MP4 via `npx remotion studio` / `npx remotion render` (only when real clips exist and rendering is requested).
