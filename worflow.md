@@ -12,7 +12,7 @@ Use this 3-step hybrid workflow to turn a script (such as [`script.md`](script.m
 2. The pipeline ([`pipeline.md`](pipeline.md), Section 5B) normalizes the `VideoBrief`, records the explicit `illustration.override_rule`, and outputs a QA-checked, time-coded prompt package under `outputs/<request_id>/`:
    - **Locked Continuity:** Consistent character appearance, wardrobe, accessories, and shop/home setting across every shot.
    - **Per-Shot AI Prompts:** Formatted for external video generators with negative constraints (`no AI text`, `no logos`, `no corner watermarks or sparkles`).
-   - **Audio & Caption Plan:** Exact Hindi/Hinglish dialogue timings (`130–145 WPM`), SFX cues, and `9:16` safe-area caption timestamps (`Y: 1200–1360px`).
+   - **Audio & Turn-Taking Plan:** Exact spoken Hindi/Hinglish dialogue lines embedded in each AI shot prompt (`130–145 WPM`), explicit silent-listener reaction cues, consistent per-character voice profiles, `9:16` safe-area caption timestamps (`Y: 1200–1360px`), and minimal/no background music during conversation beats.
 
 Eg : "Use @script.md in photorealistic-character-ai mode with adult characters. Generate the QA-checked prompt package for Google Veo / Kling /Runway/ Sora in 9:16 aspect ratio"
 

@@ -157,7 +157,8 @@ Use this blueprint **only** when the user explicitly requests a photorealistic A
 ### Format & Creative Pillars
 - **Duration & Aspect Ratio:** 25–40 seconds total (30–34s default), `9:16` vertical (`1080×1920`).
 - **Cast & Wardrobe Lock:** Relatable **adult** Indian local shopkeepers, small-business owners, and neighborhood shoppers (ages 20–45) in natural everyday attire (e.g., casual kurti, denim shirt, linen apron, kurta, or everyday market wear). Lock exact facial features, hair, eyewear/accessories, wardrobe, and warm shop/home interiors (wooden display shelves, counter, kitchen counter) across every shot.
-- **Language & Tone:** Warm, conversational Hindi/Hinglish (or requested regional language) dialogue spoken directly by the characters, paired with a crisp English or localized app-download CTA on the end-card.
+- **Language, Lip-Sync & Turn-Taking:** Warm, conversational Hindi/Hinglish (or requested regional language) dialogue **embedded directly inside each AI shot prompt** with speaker attribution, silent-listener cues (other characters keep mouths closed, maintain eye contact, and nod/react naturally), and consistent per-character voice profiles across shots. Never leave dialogue as silent subtitles without spoken audio.
+- **Minimal Background Music:** Prioritize clear character dialogue and natural room ambience. Do **not** add continuous background music over conversation scenes unless it genuinely serves a transition/end-card; keep dialogue clearly louder than any subtle SFX or ambience.
 - **UI & Logo Integrity:** Video models struggle with small UI text and logos. Supply a real `meelTe` app screen recording (`Clip B`), an image-to-video reference frame, or composite deterministic UI/captions and the official `meelTe` logo in post-production (`remotion-project` / FFmpeg). Never ask the model to invent the `meelTe` logo.
 
 ### Canonical 5-Beat Shot Structure (25–34s)
@@ -197,7 +198,8 @@ Verify all checks before delivery:
 - [ ] Voiceover / character dialogue pacing fits comfortably within shot time windows (130–145 WPM).
 - [ ] Captions adhere to 9:16 platform safe zones (Y: 1200px – 1360px).
 - [ ] Deliverable status states plainly whether a video file was rendered or delivered as a prompt package + storyboard.
-- [ ] No AI generator watermarks, corner sparkles, or garbled AI-rendered phone UI text are permitted in prompts or deliverables.
+- [ ] Every assigned dialogue line is actually spoken (no silent mouth movements or subtitle-only dialogue), with turn-taking and silent-listener reactions specified in the prompts.
+- [ ] No unnecessary background music competes with conversation dialogue.
 
 ---
 
