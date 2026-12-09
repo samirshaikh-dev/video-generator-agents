@@ -1,0 +1,46 @@
+# Repository-wide ignores for the meelTe video-prompt workspace.
+# Tracked by design: pipeline.md, req.txt, brand/, .agents/, .opencode/,
+# .claude/, outputs/, remotion-project/src, remotion-project/public,
+# package-lock.json, skills-lock.json.
+# remotion-project/.gitignore still applies to the nested Remotion app.
+
+# --- OS and editor noise ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- Local environment and secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Dependencies and caches ---
+node_modules/
+.cache/
+
+# --- Remotion render, build and cache artifacts ---
+remotion-project/out/
+remotion-project/dist/
+remotion-project/build/
+remotion-project/.tmp/
+remotion-project/.remotion/
+.remotion/
+.eslintcache
+*.tsbuildinfo
+
+# Rendered videos land in the repo root (render_reel.bat -> meelte_bakery_reel.mp4)
+/*.mp4
+/*.mov
+/*.webm
+
+# --- Logs and crash dumps ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.stackdump
