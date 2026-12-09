@@ -1,0 +1,57 @@
+{
+  "request_id": "VID-2026-0015",
+  "title": "Touch Before You Buy — meelTe App Promotion",
+  "objective": "Create awareness, build trust, and drive app downloads for meelTe by showing how urban shoppers can discover nearby local shop offers, prices, and addresses on meelTe and inspect fragile items in person before buying.",
+  "audience": "Urban shoppers (ages 20–45) tired of fragile items arriving broken in courier transit, looking for nearby local stores where they can see and touch items before buying.",
+  "platform": "Instagram Reels / YouTube Shorts",
+  "duration_seconds": 40.0,
+  "aspect_ratio": "9:16",
+  "dimensions": "1080x1920",
+  "language": "Hinglish dialogue with English closing voiceover",
+  "key_message": "Some things you want to see and touch before paying—find nearby shop offers, prices, and addresses on meelTe and buy in person.",
+  "visual_style": "photorealistic-character-ai",
+  "style_override": {
+    "illustration_override_rule_applied": true,
+    "default_style": "2d-vector-remotion",
+    "requested_style": "photorealistic-character-ai",
+    "cast_type": "adult characters (ages 27–38)",
+    "structure_reference": "WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4",
+    "reason": "Explicitly requested by user in photorealistic-character-ai mode with adult characters using script.md."
+  },
+  "exact_copy": {
+    "dialogue_lines": [
+      { "beat": "0-3s", "speaker": "Priya", "text": "Parcel toota hai, andar sab choor!" },
+      { "beat": "3-10s", "speaker": "Neha", "text": "Toota mug? meelTe download kar le!" },
+      { "beat": "3-10s", "speaker": "Priya", "text": "Par photo dekh ke kaise bharosa karun?" },
+      { "beat": "10-17s", "speaker": "Neha", "text": "meelTe pe paas ki dukaan ka offer aur address dekh, jaake le!" },
+      { "beat": "17-25s", "speaker": "Priya (VO)", "text": "Meera Mitti Ghar... pehle haath mein dekh ke loongi!" },
+      { "beat": "25-34s", "speaker": "Priya", "text": "Meera ji, meelTe pe yeh mug offer dekha—yehi chahiye tha!" },
+      { "beat": "25-34s", "speaker": "Meera", "text": "Khud dekh kar lijiye!" },
+      { "beat": "34-40s", "speaker": "Voiceover (Exact)", "text": "Download the meelTe app. Now available on Play Store and App Store." }
+    ],
+    "on_screen_overlays": [
+      { "beat": "0-3s", "text": "Delivered. Broken. 📦" },
+      { "beat": "3-10s", "text": "meelTe download kar le! 📱" },
+      { "beat": "10-17s", "text": "Nearby Offers • Address 📍" },
+      { "beat": "17-25s", "text": "Meera Mitti Ghar 📍" },
+      { "beat": "25-34s", "text": "Thodi der baad... Touch & Smile ✨" },
+      { "beat": "34-40s", "text": "Download meelTe" }
+    ],
+    "prop_and_set_text": {
+      "courier_box_label": "Fragile: Ceramic",
+      "shop_signboard": "Meera Mitti Ghar"
+    }
+  },
+  "brand_constraints": {
+    "brand_source": "brand/meelte-brand.json",
+    "brand_name_casing": "meelTe",
+    "brand_pronunciation": "Milday",
+    "dominant_palette_tokens": ["orange", "purple"],
+    "support_palette_tokens": ["lavender", "charcoal", "white"],
+    "logo_status": "logo pending",
+    "logo_note": "No approved logo file found under brand/assets/logo/. Reserve clean footer/end-card logo zone and mark deliverable 'logo pending'. Never ask AI video model to generate the meelTe logo."
+  },
+  "named_providers": ["Google Veo", "Kling"],
+  "approval_mode": "automatic_prompt_review",
+  "deliverable_type": "prompt_package"
+}

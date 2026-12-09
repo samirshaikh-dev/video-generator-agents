@@ -18,13 +18,28 @@ Eg : "Use @script.md in photorealistic-character-ai mode with adult characters. 
 
 ---
 
-## Step 2: Generate Raw Character Clips Externally
+## Step 2: Generate Raw Character Clips Externally (Google Flow / Veo / Kling)
 
-1. Run each shot prompt in your external AI video generator (**Google Veo / Flow**, **Kling**, **Runway**, or **Sora**).
-   - *Tip for tighter continuity:* Generate `9:16` reference keyframes first and use **image-to-video** so faces, kurtas, and shop shelves stay identical across cuts.
-2. Save the downloaded raw `.mp4` clips—along with any real `meelTe` app screen recording (such as `Clip B` in `script.md`)—into:
+1. **Project Setup (Google Flow):**
+   - Create a new project in **Google Flow** and set the aspect ratio to **Portrait (`9:16`)**.
+   - **Only generate character shots** (`Shot 1`–`Shot 4`). Do **not** generate app screen recordings (e.g., `Clip B`) or the `meelTe` end-card in Flow—those are composited deterministically in Step 3.
+2. **Lock Faces & Wardrobes First (Recommended):**
+   - Generate `9:16` reference images for each character/setting from Section 2 of your prompt package (e.g., `outputs/<request_id>/prompt-package-v1.md`).
+   - Switch to **Ingredients to Video** (or **Frames to Video**) and attach the matching character/setting images when generating each shot so faces, wardrobes, and room details stay consistent across cuts.
+3. **Generate Each Shot (`Shot 1` → `Shot 4`):**
+   - Copy-paste each shot block from Section 3 of your prompt package into Flow's prompt box (the `6. EXCLUSIONS:` line at the end acts as your inline negative prompt).
+   - For consecutive shots in the same room (e.g., `Shot 2` → `Shot 3`), use the **last frame of the previous shot** as the **Start Frame** in Scene Builder for seamless lighting and position continuity.
+   - If a beat is shorter than Flow's minimum (`5s`), generate `5s` and trim it in Remotion; if a beat is longer (`7s–9s`), use **Extend** in Scene Builder or pace it in Remotion.
+   - *Audio tip:* If Flow's native Hinglish speech drifts or sounds unnatural, keep the video clip and mute its raw audio in Remotion (Step 3 will mix clean voiceover, SFX, and `-12dB` ducked music).
+4. **Save Clips for Remotion:**
+   Download the generated `.mp4` clips—along with any real `meelTe` app screen recording (`clip_b.mp4`)—into `remotion-project/public/clips/`:
    ```text
    remotion-project/public/clips/
+   ├── shot1.mp4
+   ├── shot2.mp4
+   ├── shot3.mp4
+   ├── shot4.mp4
+   └── clip_b.mp4   (real meelTe app screen recording)
    ```
 
 ---
