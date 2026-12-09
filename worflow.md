@@ -53,3 +53,12 @@ Once raw clips are in `remotion-project/public/clips/`, use Remotion ([`remotion
 3. **Mix Audio & SFX:** Layer background music (ducked `-10dB` to `-14dB` under speech) and motivated UI/doorbell SFX.
 4. **Append Branded End-Card:** Render a deterministic `#743BAA` purple / `#FEA711` orange `meelTe` end-card with the official `meelTe` logo (or `logo pending` zone), `"Download meelTe"` headline, and Google Play + App Store badges.
 5. **Render MP4:** Export the final `1080×1920` video via `npx remotion render`.
+
+### Example Prompt (Copy-Paste After Clips Are Added)
+
+> *"All clips are ready in `remotion-project/public/clips/` (`shot1.mp4`, `shot2.mp4`, `shot3.mp4`, `shot4.mp4`, and `clip_b.mp4`). Using `@script.md` and `@outputs/VID-2026-0015/prompt-package-v1.md`, build the `1080×1920` (30 fps, 40s) Remotion composition in `remotion-project/`, mute raw AI clip audio if needed and mix clean Hinglish voiceover + SFX + `-12dB` ducked guitar music, add `9:16` safe-area animated captions (`Y: 1200–1360px`) and the `"Thodi der baad..."` / `"Meera Mitti Ghar"` overlays, append the `#743BAA` purple / `#FEA711` orange `meelTe` end-card (`34–40s`) with Play Store & App Store badges, and render the final MP4 to `outputs/VID-2026-0015/VID-2026-0015_final.mp4`."*
+
+**Optional additions:**
+- **Custom audio:** *"...use my voiceover `remotion-project/public/audio/vo.mp3` and music `remotion-project/public/audio/bgm.mp3`."*
+- **Supplied logo:** *"...use `brand/assets/logo/<file>` on the end-card instead of `logo pending`."*
+- **Preview first:** *"...open Remotion Studio (`npx remotion studio`) to preview before rendering."*
