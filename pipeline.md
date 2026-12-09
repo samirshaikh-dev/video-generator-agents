@@ -44,7 +44,7 @@ Normalize each user request into a structured `VideoBrief`:
 | `key_message` | Derived from brief; keep factual and supportive of local owners |
 | `copy` | None; use only supplied exact strings |
 | `visual_style` | `2d-vector-remotion` (default); `photorealistic-character-ai` only when explicitly requested (must record style override) |
-| `visual_reference` | `Warm Bakery Bag Exchange.png`, `image.png` (for 2D mode); `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4` (for photorealistic toddler-character mode) |
+| `visual_reference` | `Warm Bakery Bag Exchange.png`, `image.png` (for 2D mode); `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4` (structure/pacing reference for photorealistic adult-character mode) |
 | `logo_asset` | `brand/assets/logo/primary-full-colour` or `reverse-white` |
 | `approval_mode` | Automatic prompt review; rendering is not implied |
 
@@ -58,8 +58,8 @@ Read `brand/meelte-brand.json`. Apply:
 - **Palette Tokens:** Dominant pair: **meelTe Orange (`#FEA711`)** and **meelTe Purple (`#743BAA`)**, supported by Lavender (`#F4EFFD`), Charcoal (`#171923`), and White (`#FFFFFF`).
 - **Art Direction (Default):** Polished **2D commercial vector illustration** with smooth shading and clean contours (as seen in `Warm Bakery Bag Exchange.png` and `image.png`).
 - **Banned Styles (Default):** Photorealism, 3D/clay render, AI plastic sheen, generic stock photography, and wireframe emoji placeholders.
-- **Explicit Style Override (`photorealistic-character-ai`):** Per `brand/meelte-brand.json` (`illustration.override_rule`), photorealistic AI character video (such as the toddler shopkeeper/customer narrative format in `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`) is permitted **only** when the user explicitly requests it. Record the override in the `VideoBrief`, keep meelTe Orange (`#FEA711`) and Purple (`#743BAA`) prominent in app UI, wardrobe/lighting accents, and the end-card, and never fabricate the `meelTe` logo inside a video model.
-- **Character Continuity:** When recurring characters appear (e.g., the bearded Indian bakery shopkeeper in purple apron, or recurring toddler shopkeeper/shopper characters in traditional kurtas), their wardrobe, skin tone, hair, accessories, and facial features must remain strictly locked across all shots.
+- **Explicit Style Override (`photorealistic-character-ai`):** Per `brand/meelte-brand.json` (`illustration.override_rule`), photorealistic AI character video (using relatable **adult** Indian shopkeepers and shoppers, following the narrative pacing and hook structure of `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`) is permitted **only** when the user explicitly requests it. Record the override in the `VideoBrief`, keep meelTe Orange (`#FEA711`) and Purple (`#743BAA`) prominent in app UI, wardrobe/lighting accents, and the end-card, and never fabricate the `meelTe` logo inside a video model.
+- **Character Continuity:** When recurring characters appear (e.g., the bearded Indian bakery shopkeeper in purple apron, or recurring adult shopkeeper/shopper characters in natural everyday wear), their wardrobe, skin tone, hair, accessories, and facial features must remain strictly locked across all shots.
 
 ---
 
@@ -155,27 +155,27 @@ Every reel must follow the strict 25-second, 5-shot structure, with distinct cus
 Use this blueprint **only** when the user explicitly requests a photorealistic AI character narrative reel (modeled on `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`). Record the `illustration.override_rule` in the `VideoBrief`.
 
 ### Format & Creative Pillars
-- **Duration & Aspect Ratio:** 30–34 seconds total, `9:16` vertical (`1080×1920`).
-- **Cast & Wardrobe Lock:** 2–3 year old expressive Indian toddlers playing relatable local shopkeepers and neighborhood shoppers, dressed in traditional/casual Indian ethnic wear (e.g., cream/beige kurta, mustard-orange kurta, pastel floral kurta). Lock exact facial features, hair parting, bindi/tilak, wrist thread/bangles, and warm wooden shop interior (glass spice/snack jars, colorful product packets, wooden counter) across every shot.
+- **Duration & Aspect Ratio:** 25–40 seconds total (30–34s default), `9:16` vertical (`1080×1920`).
+- **Cast & Wardrobe Lock:** Relatable **adult** Indian local shopkeepers, small-business owners, and neighborhood shoppers (ages 20–45) in natural everyday attire (e.g., casual kurti, denim shirt, linen apron, kurta, or everyday market wear). Lock exact facial features, hair, eyewear/accessories, wardrobe, and warm shop/home interiors (wooden display shelves, counter, kitchen counter) across every shot.
 - **Language & Tone:** Warm, conversational Hindi/Hinglish (or requested regional language) dialogue spoken directly by the characters, paired with a crisp English or localized app-download CTA on the end-card.
-- **UI & Logo Integrity:** Video models struggle with small UI text and logos. Supply an image-to-video reference frame for phone screens (`Create Advertisement`, `meelTe Nearby Feed`) or composite deterministic UI/captions and the official `meelTe` logo in post-production (`remotion-project` / FFmpeg). Never ask the model to invent the `meelTe` logo.
+- **UI & Logo Integrity:** Video models struggle with small UI text and logos. Supply a real `meelTe` app screen recording (`Clip B`), an image-to-video reference frame, or composite deterministic UI/captions and the official `meelTe` logo in post-production (`remotion-project` / FFmpeg). Never ask the model to invent the `meelTe` logo.
 
 ### Canonical 5-Beat Shot Structure (25–34s)
-1. **Beat 1 — Split-Screen Problem Hook (0–2s):**
-   - *Visual:* Vertical split screen. Left half: cool blue-lit industrial mega-warehouse with conveyor belts and towering racks. Right half: warm golden-lit local kirana/spice shop with Toddler Shopkeeper 1 looking worried.
-   - *Dialogue:* Short relatable pain point (e.g., *"Bade warehouse se kaise ladenge hum?"*).
-2. **Beat 2 — Peer Solution & App Reveal (2–11s):**
-   - *Visual:* Cuts to full-frame warm shop. Toddler Partner/Friend steps in holding a smartphone displaying the purple `meelTe` app screen, reassuring Shopkeeper 1 with expressive hand gestures and smiles.
-   - *Dialogue:* Conversational back-and-forth explaining the core meelTe benefit (e.g., distance-sorted nearby feed, zero fees, or instant menu scan).
-3. **Beat 3 — Live App Interaction Demo (11–17s):**
-   - *Visual:* Medium close-up of Toddler Shopkeeper 1 holding the phone, tapping through `Create Advertisement` → `meelTe Nearby Feed`, followed by a delighted chuckle as the offer goes live.
+1. **Beat 1 — Problem Hook (0–2s or 0–3s):**
+   - *Visual:* Split-screen contrast (cool blue-lit mega-warehouse vs. warm golden-lit local shop) or tactile problem moment (e.g., adult shopper holding a crushed courier parcel), with **Adult Lead 1** looking worried or dismayed.
+   - *Dialogue:* Short relatable pain point in conversational Hinglish (e.g., *"Bade warehouse se kaise ladenge hum?"* or *"Parcel toota hai, andar sab choor!"*).
+2. **Beat 2 — Peer Solution & App Reveal (2–11s or 3–17s):**
+   - *Visual:* Cuts to full-frame warm shop or kitchen. **Adult Peer / Partner** steps in holding a smartphone (screen facing away from camera unless composited), reassuring Lead 1 with natural hand gestures and expressions.
+   - *Dialogue:* Conversational back-and-forth explaining the core `meelTe` benefit (e.g., distance-sorted nearby offers, shop address to visit in person, zero fees).
+3. **Beat 3 — Live App Interaction Demo (11–17s or 17–25s):**
+   - *Visual:* Real `meelTe` app screen recording (or deterministic UI overlay) showing the user tapping the `meelTe` icon into `Create Advertisement` / `meelTe Nearby Feed` / a specific shop's offer card, holding long enough to read photo, price, shop name, and address.
    - *SFX:* Crisp UI tap and positive notification chime.
-4. **Beat 4 — Customer Discovery & Counter Handoff (17–28s):**
-   - *Visual:* Cuts to Toddler Shopper at home (kitchen shelf, noticing an empty jar) opening the `meelTe` app, then walking up to the local shop counter, showing the deal on her phone, and happily receiving the product from Toddler Shopkeeper 1 across the wooden counter.
-   - *Dialogue:* Warm neighborhood exchange (e.g., *"Mohan bhaiya, aapka offer dekha..."* → *"Bilkul behen, yeh lijiye."*).
-5. **Beat 5 — Branded End-Card (28–34s):**
+4. **Beat 4 — Customer Discovery & In-Person Counter Handoff (17–28s or 25–34s):**
+   - *Visual:* **Adult Shopper** visits the local neighborhood shop, touches/inspects the product from the shelf, shows the offer on their phone, and exchanges a warm smile and purchase with the **Adult Shopkeeper** across the counter.
+   - *Dialogue:* Warm neighborhood exchange (e.g., *"Mohan bhaiya, aapka offer dekha..."* / *"Meera ji, meelTe pe yeh offer dekha!"*).
+5. **Beat 5 — Branded End-Card (28–34s or 34–40s):**
    - *Visual:* Deep `meelTe` purple (`#743BAA`) background with subtle golden/orange (`#FEA711`) light arcs and floating sparkles. Centered `meelTe` logo (supplied asset or `logo pending` zone), bold white `"Download meelTe"` headline, and official Google Play + App Store badges.
-   - *Audio:* Upbeat music swell + clear CTA voiceover (*"Download the meelTe app, now available on Play Store and App Store."*).
+   - *Audio:* Crisp transition sting + clear CTA voiceover (*"Download the meelTe app. Now available on Play Store and App Store."*).
 
 ### "Better-Than-Reference" Quality Upgrades
 To surpass the baseline quality of `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`, every prompt package in this mode must enforce:

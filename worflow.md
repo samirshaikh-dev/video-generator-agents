@@ -8,7 +8,7 @@ Use this 3-step hybrid workflow to turn a script (such as [`script.md`](script.m
 
 ## Step 1: Share Script & Generate QA-Checked Prompt Package
 
-1. Share your script (e.g., `script.md`) or campaign brief and specify `photorealistic-character-ai` mode (either **toddler-character style** or **adult cast**).
+1. Share your script (e.g., `script.md`) or campaign brief and specify `photorealistic-character-ai` mode (using **adult characters** by default, as in `script.md`, unless another cast is requested).
 2. The pipeline ([`pipeline.md`](pipeline.md), Section 5B) normalizes the `VideoBrief`, records the explicit `illustration.override_rule`, and outputs a QA-checked, time-coded prompt package under `outputs/<request_id>/`:
    - **Locked Continuity:** Consistent character appearance, wardrobe, accessories, and shop/home setting across every shot.
    - **Per-Shot AI Prompts:** Formatted for external video generators with negative constraints (`no AI text`, `no logos`, `no corner watermarks or sparkles`).
