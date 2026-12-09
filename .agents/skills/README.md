@@ -33,6 +33,19 @@ post-production. They are not required to create a prompt package.
 | [`sound-design-film`](sound-design-film/SKILL.md) | SFX, music, voice, and audio layering |
 | [`video-editing`](video-editing/SKILL.md) | Assembly, cuts, reframing, and muxing |
 
+## 3D / asset-generation support skills (optional, external tools)
+
+These are not part of the default meelTe 2D prompt-package workflow. Use them
+only when the request explicitly calls for 3D asset generation/animation or
+supporting color/lookdev work. They may require external accounts, CLIs,
+credits, or model access.
+
+| Skill | Owns | Notes |
+|---|---|---|
+| [`layer-3d`](layer-3d/SKILL.md) | Layer-based 3D mesh generation/remesh/retexture/rig/animate workflow | Requires Layer access/tool schema; follow spend/approval gates |
+| [`meshy-3d-generation`](meshy-3d-generation/SKILL.md) | Meshy CLI 3D generation, texturing, remesh/LOD, rigging, animation, conversion | Requires Meshy CLI/auth/credits; references may need to be added if full docs are copied |
+| [`color-expert`](color-expert/SKILL.md) | Color theory, ramps, contrast, palette decisions for lookdev/UI/post | Compact workspace copy; original full references live in installed skill source |
+
 `find-skills` is a general discovery helper, not part of the meelTe workflow.
 
 ## Shared configuration

@@ -1,15 +1,17 @@
 # meelTe Video Prompt & Illustrated Video Pipeline
 
-The canonical workflow for turning a meelTe marketing brief into a brand-safe, time-aware video concept, time-coded shot plan, bespoke 2D vector scene keyframes, and model-ready prompt package. 
+The canonical workflow for turning a meelTe marketing brief into a brand-safe, time-aware video concept, time-coded shot plan, bespoke 2D vector scene keyframes (or photorealistic character keyframes when explicitly requested), and model-ready prompt package. 
 
 ```
-rough brief → normalize → load brand rules → plan message & story 
-            → generate bespoke 9:16 scene illustrations (outputs/<id>/scenes/)
+rough brief → normalize (select 2D-vector or explicit photorealistic-character mode)
+            → load brand rules & record any style override
+            → plan message, dialogue & time-coded story
+            → generate bespoke 9:16 scene keyframes (outputs/<id>/scenes/)
             → author provider-neutral / image-to-video prompt package
             → generate AI voiceover (HTTPS / SAPI) & audio ducking specs
             → configure animated karaoke captions inside 9:16 safe areas
             → self-check & prompt QA
-            → deliver prompt package & illustrated storyboard
+            → deliver prompt package & storyboard
             → render via Remotion (render_reel.bat) or AI video provider
 ```
 
@@ -37,11 +39,12 @@ Normalize each user request into a structured `VideoBrief`:
 | `objective` | Infer from the prompt; if unclear, ask |
 | `audience` | Local small-business owners / shoppers |
 | `platform` | Instagram Reels / YouTube Shorts / TikTok |
-| `duration` | 25 seconds for tutorial reels; 15 seconds for flash announcements |
+| `duration` | 25 seconds for 2D tutorial reels; 30–34 seconds for photorealistic character narrative ads; 15 seconds for flash announcements |
 | `aspect_ratio` | 9:16 vertical (1080×1920) |
 | `key_message` | Derived from brief; keep factual and supportive of local owners |
 | `copy` | None; use only supplied exact strings |
-| `visual_reference` | `Warm Bakery Bag Exchange.png`, `image.png` |
+| `visual_style` | `2d-vector-remotion` (default); `photorealistic-character-ai` only when explicitly requested (must record style override) |
+| `visual_reference` | `Warm Bakery Bag Exchange.png`, `image.png` (for 2D mode); `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4` (for photorealistic toddler-character mode) |
 | `logo_asset` | `brand/assets/logo/primary-full-colour` or `reverse-white` |
 | `approval_mode` | Automatic prompt review; rendering is not implied |
 
@@ -53,9 +56,10 @@ Ask at most one clarification question, and only if a missing detail materially 
 
 Read `brand/meelte-brand.json`. Apply:
 - **Palette Tokens:** Dominant pair: **meelTe Orange (`#FEA711`)** and **meelTe Purple (`#743BAA`)**, supported by Lavender (`#F4EFFD`), Charcoal (`#171923`), and White (`#FFFFFF`).
-- **Art Direction:** Polished **2D commercial vector illustration** with smooth shading and clean contours (as seen in `Warm Bakery Bag Exchange.png` and `image.png`).
-- **Banned Styles:** Photorealism, 3D/clay render, AI plastic sheen, generic stock photography, and wireframe emoji placeholders.
-- **Character Continuity:** When recurring characters appear (e.g., the bearded Indian bakery shopkeeper in purple apron, or the customer in mustard top), their wardrobe, skin tone, hair, and facial features must remain locked across all shots.
+- **Art Direction (Default):** Polished **2D commercial vector illustration** with smooth shading and clean contours (as seen in `Warm Bakery Bag Exchange.png` and `image.png`).
+- **Banned Styles (Default):** Photorealism, 3D/clay render, AI plastic sheen, generic stock photography, and wireframe emoji placeholders.
+- **Explicit Style Override (`photorealistic-character-ai`):** Per `brand/meelte-brand.json` (`illustration.override_rule`), photorealistic AI character video (such as the toddler shopkeeper/customer narrative format in `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`) is permitted **only** when the user explicitly requests it. Record the override in the `VideoBrief`, keep meelTe Orange (`#FEA711`) and Purple (`#743BAA`) prominent in app UI, wardrobe/lighting accents, and the end-card, and never fabricate the `meelTe` logo inside a video model.
+- **Character Continuity:** When recurring characters appear (e.g., the bearded Indian bakery shopkeeper in purple apron, or recurring toddler shopkeeper/shopper characters in traditional kurtas), their wardrobe, skin tone, hair, accessories, and facial features must remain strictly locked across all shots.
 
 ---
 
@@ -146,17 +150,46 @@ Every reel must follow the strict 25-second, 5-shot structure, with distinct cus
 
 ---
 
+## 5B. Photorealistic Character Narrative Ad Blueprint (AI Video Mode)
+
+Use this blueprint **only** when the user explicitly requests a photorealistic AI character narrative reel (modeled on `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`). Record the `illustration.override_rule` in the `VideoBrief`.
+
+### Format & Creative Pillars
+- **Duration & Aspect Ratio:** 30–34 seconds total, `9:16` vertical (`1080×1920`).
+- **Cast & Wardrobe Lock:** 2–3 year old expressive Indian toddlers playing relatable local shopkeepers and neighborhood shoppers, dressed in traditional/casual Indian ethnic wear (e.g., cream/beige kurta, mustard-orange kurta, pastel floral kurta). Lock exact facial features, hair parting, bindi/tilak, wrist thread/bangles, and warm wooden shop interior (glass spice/snack jars, colorful product packets, wooden counter) across every shot.
+- **Language & Tone:** Warm, conversational Hindi/Hinglish (or requested regional language) dialogue spoken directly by the characters, paired with a crisp English or localized app-download CTA on the end-card.
+- **UI & Logo Integrity:** Video models struggle with small UI text and logos. Supply an image-to-video reference frame for phone screens (`Create Advertisement`, `meelTe Nearby Feed`) or composite deterministic UI/captions and the official `meelTe` logo in post-production (`remotion-project` / FFmpeg). Never ask the model to invent the `meelTe` logo.
+
+### Canonical 5-Beat Shot Structure (34s Example)
+1. **Beat 1 — Split-Screen Problem Hook (0–2s):**
+   - *Visual:* Vertical split screen. Left half: cool blue-lit industrial mega-warehouse with conveyor belts and towering racks. Right half: warm golden-lit local kirana/spice shop with Toddler Shopkeeper 1 looking worried.
+   - *Dialogue:* Short relatable pain point (e.g., *"Bade warehouse se kaise ladenge hum?"*).
+2. **Beat 2 — Peer Solution & App Reveal (2–13s):**
+   - *Visual:* Cuts to full-frame warm shop. Toddler Partner/Friend steps in holding a smartphone displaying the purple `meelTe` app screen, reassuring Shopkeeper 1 with expressive hand gestures and smiles.
+   - *Dialogue:* Conversational back-and-forth explaining the core meelTe benefit (e.g., distance-sorted nearby feed, zero fees, or instant menu scan).
+3. **Beat 3 — Live App Interaction Demo (13–18s):**
+   - *Visual:* Medium close-up of Toddler Shopkeeper 1 holding the phone, tapping through `Create Advertisement` → `meelTe Nearby Feed`, followed by a delighted chuckle as the offer goes live.
+   - *SFX:* Crisp UI tap and positive notification chime.
+4. **Beat 4 — Customer Discovery & Counter Handoff (18–29s):**
+   - *Visual:* Cuts to Toddler Shopper at home (kitchen shelf, noticing an empty jar) opening the `meelTe` app, then walking up to the local shop counter, showing the deal on her phone, and happily receiving the product from Toddler Shopkeeper 1 across the wooden counter.
+   - *Dialogue:* Warm neighborhood exchange (e.g., *"Mohan bhaiya, aapka offer dekha..."* → *"Bilkul behen, yeh lijiye."*).
+5. **Beat 5 — Branded End-Card (29–34s):**
+   - *Visual:* Deep `meelTe` purple (`#743BAA`) background with subtle golden/orange (`#FEA711`) light arcs and floating sparkles. Centered `meelTe` logo (supplied asset or `logo pending` zone), bold white `"Download meelTe"` headline, and official Google Play + App Store badges.
+   - *Audio:* Upbeat music swell + clear CTA voiceover (*"Download the meelTe app, now available on Play Store and App Store."*).
+
+---
+
 ## 6. Self-Check & Prompt QA Gate
 
 Verify all checks before delivery:
-- [ ] Shot timings sum exactly to requested duration (25.0s).
-- [ ] Visual style strictly follows 2D commercial vector illustration (no wireframes or raw emojis).
-- [ ] Orange (`#FEA711`) and Purple (`#743BAA`) remain dominant.
-- [ ] Characters and environments remain continuous across all scenes.
+- [ ] Shot timings sum exactly to requested duration (e.g., `25.0s` for 2D reels, `34.0s` for AI character narrative reels).
+- [ ] Visual style matches the brief: 2D commercial vector illustration by default, OR explicit `illustration.override_rule` recorded for `photorealistic-character-ai`.
+- [ ] Orange (`#FEA711`) and Purple (`#743BAA`) remain dominant brand anchors (and `meelTe` logo is never fabricated by an AI model).
+- [ ] Characters, wardrobe, props, and environments remain continuous across all scenes.
 - [ ] No invented prices, offers, or unsubstantiated claims.
-- [ ] Voiceover pacing fits comfortably within shot time windows (130–145 WPM).
+- [ ] Voiceover / character dialogue pacing fits comfortably within shot time windows (130–145 WPM).
 - [ ] Captions adhere to 9:16 platform safe zones (Y: 1200px – 1360px).
-- [ ] Deliverable status states plainly whether a video file was rendered or delivered as a prompt package + illustrated storyboard.
+- [ ] Deliverable status states plainly whether a video file was rendered or delivered as a prompt package + storyboard.
 
 ---
 
