@@ -55,8 +55,9 @@ def post_json_with_retry(url: str, api_key: str, payload: dict, retries: int = 3
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as err:
             body = err.read().decode("utf-8", errors="replace")
-            if err.code in (429, 503) and attempt < retries:
-                time.sleep(1.5 * (attempt + 1))
+            is_daily_exhausted = "PerDay" in body or "limit: 0" in body
+            if err.code in (429, 503) and not is_daily_exhausted and attempt < retries:
+                time.sleep(2.0 * (attempt + 1))
                 continue
             raise RuntimeError(f"Gemini API error ({err.code}): {body}") from err
     raise RuntimeError("Exceeded retry attempts.")
@@ -134,7 +135,11 @@ def fallback_split_beats(beats: list[dict]) -> list[dict]:
 
 
 def generate_caption_segments_with_gemini(api_key: str, model: str, beats: list[dict]) -> list[dict]:
-    url = f"{API_BASE}/models/{urllib.parse.quote(model, safe='')}:generateContent"
+    fallback_models = [model]
+    for alt in ("gemini-2.5-flash-lite", "gemini-2.5-flash"):
+        if alt not in fallback_models:
+            fallback_models.append(alt)
+
     prompt = (
         "Split each caption beat into crisp, mobile-readable subtitle segments (2 to 6 words per segment) "
         "that fit cleanly within the beat's exact start and end timestamps.\n"
@@ -144,26 +149,32 @@ def generate_caption_segments_with_gemini(api_key: str, model: str, beats: list[
         '- Return a JSON array of objects: [{"start": number, "end": number, "text": string}].\n\n'
         f"Beats:\n{json.dumps(beats, indent=2)}"
     )
-    data = post_json_with_retry(
-        url,
-        api_key,
-        {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
-        },
-    )
-    raw_text = data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text")
-    if not raw_text:
-        raise RuntimeError("Gemini caption response missing text payload.")
-    parsed = json.loads(raw_text)
-    if not isinstance(parsed, list) or not parsed:
-        raise RuntimeError("Gemini caption response did not return a non-empty JSON array.")
-    return parsed
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
+    }
+
+    for candidate_model in fallback_models:
+        url = f"{API_BASE}/models/{urllib.parse.quote(candidate_model, safe='')}:generateContent"
+        try:
+            data = post_json_with_retry(url, api_key, payload)
+            raw_text = data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text")
+            if not raw_text:
+                raise RuntimeError("Gemini caption response missing text payload.")
+            parsed = json.loads(raw_text)
+            if not isinstance(parsed, list) or not parsed:
+                raise RuntimeError("Gemini caption response did not return a non-empty JSON array.")
+            return parsed
+        except Exception as err:
+            print(f"[captions fallback] {candidate_model} failed ({err}); trying next option...", file=sys.stderr)
+
+    print("[captions fallback] All Gemini text models unavailable; using deterministic beat splitter.", file=sys.stderr)
+    return fallback_split_beats(beats)
 
 
 def generate_tts_wav(api_key: str, model: str, voice: str, text: str, dest_path: Path) -> None:
     fallback_models = [model]
-    for alt in ("gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"):
+    for alt in ("gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"):
         if alt not in fallback_models:
             fallback_models.append(alt)
 
@@ -269,35 +280,36 @@ def main() -> None:
     if not args.captions_only:
         phonetic_brand = pkg.get("audio_instructions", {}).get("brand_pronunciation_phonetic", "Milday")
         manifest = []
-        for idx, beat in enumerate(beats, start=1):
-            spoken_text = re.sub(r"\s*/\s*", " ... ", str(beat.get("caption", "")))
-            spoken_text = re.sub(r"\bmeelTe\b", phonetic_brand, spoken_text)
-            file_name = f"beat_{idx}.wav"
-            dest_path = audio_dir / file_name
-
-            manifest.append({
-                "beat": idx,
-                "start": beat["start"],
-                "end": beat["end"],
-                "spoken_text": spoken_text,
-                "file": file_name,
-            })
-
-            if args.dry_run:
-                print(f'[audio dry-run] {file_name} ({beat["start"]}s-{beat["end"]}s): "{spoken_text}"')
-                continue
-
-            if dest_path.exists() and not args.overwrite:
-                print(f"[skip] {file_name} already exists (pass --overwrite to replace).")
-                continue
-
-            generate_tts_wav(api_key, args.tts_model, args.voice, spoken_text, dest_path)
-            print(f"[audio] Saved {dest_path.relative_to(ROOT_DIR)}")
-
         audio_dir.mkdir(parents=True, exist_ok=True)
         manifest_path = audio_dir / "voiceover_manifest.json"
-        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-        print(f"[audio] Wrote {manifest_path.relative_to(ROOT_DIR)}")
+        try:
+            for idx, beat in enumerate(beats, start=1):
+                spoken_text = re.sub(r"\s*/\s*", " ... ", str(beat.get("caption", "")))
+                spoken_text = re.sub(r"\bmeelTe\b", phonetic_brand, spoken_text)
+                file_name = f"beat_{idx}.wav"
+                dest_path = audio_dir / file_name
+
+                manifest.append({
+                    "beat": idx,
+                    "start": beat["start"],
+                    "end": beat["end"],
+                    "spoken_text": spoken_text,
+                    "file": file_name,
+                })
+
+                if args.dry_run:
+                    print(f'[audio dry-run] {file_name} ({beat["start"]}s-{beat["end"]}s): "{spoken_text}"')
+                    continue
+
+                if dest_path.exists() and not args.overwrite:
+                    print(f"[skip] {file_name} already exists (pass --overwrite to replace).")
+                    continue
+
+                generate_tts_wav(api_key, args.tts_model, args.voice, spoken_text, dest_path)
+                print(f"[audio] Saved {dest_path.relative_to(ROOT_DIR)}")
+        finally:
+            manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+            print(f"[audio] Wrote {manifest_path.relative_to(ROOT_DIR)}")
 
 
 if __name__ == "__main__":

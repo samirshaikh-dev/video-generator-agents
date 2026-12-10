@@ -68,6 +68,22 @@ def main() -> None:
         print("No shot_plan found in prompt package.", file=sys.stderr)
         sys.exit(1)
 
+    missing_clips = []
+    for shot in shots:
+        if shot.get("renderer") == "model":
+            shot_id = shot["id"]
+            m = re.match(r"^s(\d+)$", shot_id, re.IGNORECASE)
+            clip_name = f"shot{m.group(1)}.mp4" if m else f"{shot_id}.mp4"
+            clip_path = clips_dir / clip_name
+            if not clip_path.exists():
+                missing_clips.append(str(clip_path.relative_to(ROOT_DIR)))
+    if missing_clips:
+        raise FileNotFoundError(
+            "Missing required model video clip(s):\n  - "
+            + "\n  - ".join(missing_clips)
+            + "\nGenerate them via generate_veo_shots.py (billed API tier) or place externally generated clips in outputs/<request_id>/clips/."
+        )
+
     # Adapt resolution & fps dynamically from outputs/reference_profile.json if available
     target_w, target_h, target_fps = 1080, 1920, 30
     ref_profile_path = ROOT_DIR / "outputs" / "reference_profile.json"
