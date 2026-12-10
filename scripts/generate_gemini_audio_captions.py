@@ -162,7 +162,11 @@ def generate_caption_segments_with_gemini(api_key: str, model: str, beats: list[
 
 
 def generate_tts_wav(api_key: str, model: str, voice: str, text: str, dest_path: Path) -> None:
-    url = f"{API_BASE}/models/{urllib.parse.quote(model, safe='')}:generateContent"
+    fallback_models = [model]
+    for alt in ("gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"):
+        if alt not in fallback_models:
+            fallback_models.append(alt)
+
     payload = {
         "contents": [{"parts": [{"text": text}]}],
         "generationConfig": {
@@ -170,18 +174,33 @@ def generate_tts_wav(api_key: str, model: str, voice: str, text: str, dest_path:
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
         },
     }
+
     inline = None
+    last_err: Exception | None = None
     last_data = None
-    for attempt in range(3):
-        data = post_json_with_retry(url, api_key, payload)
-        last_data = data
-        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        inline = next((p["inlineData"] for p in parts if p.get("inlineData", {}).get("data")), None)
+    for candidate_model in fallback_models:
+        url = f"{API_BASE}/models/{urllib.parse.quote(candidate_model, safe='')}:generateContent"
+        for attempt in range(3):
+            try:
+                data = post_json_with_retry(url, api_key, payload)
+                last_data = data
+                parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                inline = next((p["inlineData"] for p in parts if p.get("inlineData", {}).get("data")), None)
+                if inline:
+                    break
+                time.sleep(2.0 * (attempt + 1))
+            except RuntimeError as err:
+                last_err = err
+                if "429" in str(err) or "404" in str(err) or "RESOURCE_EXHAUSTED" in str(err):
+                    print(f"[tts fallback] {candidate_model} failed ({err}); trying next model...", file=sys.stderr)
+                    break
+                raise
         if inline:
             break
-        time.sleep(2.0 * (attempt + 1))
 
     if not inline:
+        if last_err:
+            raise last_err
         raise RuntimeError(f"Gemini TTS missing audio inlineData after retries: {last_data}")
 
     raw_bytes = base64.b64decode(inline["data"])
