@@ -68,6 +68,17 @@ def main() -> None:
         print("No shot_plan found in prompt package.", file=sys.stderr)
         sys.exit(1)
 
+    # Adapt resolution & fps dynamically from outputs/reference_profile.json if available
+    target_w, target_h, target_fps = 1080, 1920, 30
+    ref_profile_path = ROOT_DIR / "outputs" / "reference_profile.json"
+    if ref_profile_path.exists():
+        ref_tech = json.loads(ref_profile_path.read_text(encoding="utf-8")).get("technical", {})
+        if ref_tech.get("width") and ref_tech.get("height"):
+            target_w = int(ref_tech["width"])
+            target_h = int(ref_tech["height"])
+        if ref_tech.get("fps"):
+            target_fps = round(float(ref_tech["fps"]))
+
     temp_dir = base_dir / ".tmp_ffmpeg"
     temp_dir.mkdir(parents=True, exist_ok=True)
     segment_files: list[Path] = []
@@ -87,7 +98,7 @@ def main() -> None:
             subprocess.run(
                 [
                     ffmpeg, "-y", "-i", str(clip_path),
-                    "-vf", f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,tpad=stop_mode=clone:stop_duration={dur}",
+                    "-vf", f"scale={target_w}:{target_h}:force_original_aspect_ratio=increase,crop={target_w}:{target_h},fps={target_fps},tpad=stop_mode=clone:stop_duration={dur}",
                     "-t", str(dur), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-an", str(seg_out),
                 ],
                 check=True,
@@ -98,7 +109,7 @@ def main() -> None:
                 subprocess.run(
                     [
                         ffmpeg, "-y", "-i", str(clip_b),
-                        "-vf", f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,tpad=stop_mode=clone:stop_duration={dur}",
+                        "-vf", f"scale={target_w}:{target_h}:force_original_aspect_ratio=increase,crop={target_w}:{target_h},fps={target_fps},tpad=stop_mode=clone:stop_duration={dur}",
                         "-t", str(dur), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-an", str(seg_out),
                     ],
                     check=True,
@@ -106,7 +117,7 @@ def main() -> None:
             else:
                 subprocess.run(
                     [
-                        ffmpeg, "-y", "-f", "lavfi", "-i", f"color=c=#1F1230:s=1080x1920:r=30:d={dur}",
+                        ffmpeg, "-y", "-f", "lavfi", "-i", f"color=c=#1F1230:s={target_w}x{target_h}:r={target_fps}:d={dur}",
                         "-vf", "drawtext=text='meelTe App Recording (clip_b.mp4)':fontcolor=white:fontsize=44:x=(w-text_w)/2:y=(h-text_h)/2",
                         "-c:v", "libx264", "-pix_fmt", "yuv420p", str(seg_out),
                     ],
@@ -115,7 +126,7 @@ def main() -> None:
         else:
             subprocess.run(
                 [
-                    ffmpeg, "-y", "-f", "lavfi", "-i", f"color=c=#743BAA:s=1080x1920:r=30:d={dur}",
+                    ffmpeg, "-y", "-f", "lavfi", "-i", f"color=c=#743BAA:s={target_w}x{target_h}:r={target_fps}:d={dur}",
                     "-vf", (
                         "drawtext=text='Download meelTe':fontcolor=#FFFFFF:fontsize=72:x=(w-text_w)/2:y=(h-text_h)/2-60,"
                         "drawtext=text='Google Play  |  App Store':fontcolor=#FEA711:fontsize=40:x=(w-text_w)/2:y=(h-text_h)/2+40"

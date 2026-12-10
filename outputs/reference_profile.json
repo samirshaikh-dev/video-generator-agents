@@ -1,0 +1,16 @@
+{
+  "reference_file": "reference\\Touch-Before-You-Buy.mp4",
+  "file_size_bytes": 20072739,
+  "technical": {
+    "ffprobe_available": true,
+    "duration_seconds": 31.9,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 30.0,
+    "video_codec": "h264",
+    "has_audio": true,
+    "audio_codec": "aac"
+  },
+  "style_guide": null
+}

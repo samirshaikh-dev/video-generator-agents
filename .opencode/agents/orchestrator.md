@@ -66,8 +66,11 @@ report the configuration error.
 ## Workflow
 
 1. Normalize the request into a `VideoBrief`. Record defaults and unresolved
-   assumptions. Ask no more than one question, only when the answer materially
-   changes the creative.
+   assumptions. Dynamically inspect `reference/` (using the newest video file
+   there via `scripts/analyze_reference.py` / `outputs/reference_profile.json`)
+   so pacing, aspect ratio, fps, color grading, typography, and audio style
+   adapt whenever the reference video changes. Ask no more than one question,
+   only when the answer materially changes the creative.
 2. Always obtain `brand_constraints` and `conflicts[]` from `brand-guardian`.
    Stop for a user decision when a material brand conflict requires one.
 3. Use `campaign-strategist` when copy or the core message is missing or needs

@@ -18,6 +18,11 @@ All scripts use **Python 3** (standard library only, zero `pip` packages) and **
 
 ## Commands to Run Locally in PowerShell
 
+0. **Analyze the active video in `reference/`** (run whenever you swap the reference video):
+   ```powershell
+   python scripts/analyze_reference.py --gemini
+   ```
+
 1. **Generate remaining `beat_6.wav`** (skips `beat_1.wav`–`beat_5.wav` automatically):
    ```powershell
    python scripts/generate_gemini_audio_captions.py --audio-only

@@ -40,16 +40,18 @@ Specialist subagents are configured under `.agents/agents/`. When orchestrating 
 - `video-director`: visual concept, layout composition, and shot planning
 - `video-prompt-engineer`: prompt package construction and negative constraints
 - `video-prompt-qa`: quality gate and review
-- `remotion-builder`: React/Remotion code generation
 - `voiceover-specialist`: audio ducking and timestamp sync
-- `post-production-editor`: FFmpeg stitching and subtitle burning
+- `post-production-editor`: FFmpeg stitching and subtitle burning (`scripts/assemble_ffmpeg.py`)
 - `finalizer`: packaging deliverable and metadata recording
 
 ## Workflow
 
 1. Normalize the request into a `VideoBrief`. Record defaults and unresolved
-   assumptions. Ask no more than one question, only when the answer materially
-   changes the creative.
+   assumptions. Dynamically inspect `reference/` (using the newest video file
+   there via `scripts/analyze_reference.py` / `outputs/reference_profile.json`)
+   so pacing, aspect ratio, fps, color grading, typography, and audio style
+   adapt whenever the reference video changes. Ask no more than one question,
+   only when the answer materially changes the creative.
 2. Read `brand/meelte-brand.json` and apply the `meelte-brand-system` skill.
    Record `brand_constraints` and `conflicts[]`. Stop for a user decision when
    a material brand conflict requires one.

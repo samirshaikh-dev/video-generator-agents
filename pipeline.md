@@ -4,15 +4,13 @@ The canonical workflow for turning a meelTe marketing brief into a brand-safe, t
 
 ```
 rough brief → normalize (select 2D-vector or explicit photorealistic-character mode)
+            → inspect active video in reference/ (scripts/analyze_reference.py)
             → load brand rules & record any style override
-            → plan message, dialogue & time-coded story
-            → generate bespoke 9:16 scene keyframes (outputs/<id>/scenes/)
-            → author provider-neutral / image-to-video prompt package
-            → generate AI voiceover (HTTPS / SAPI) & audio ducking specs
-            → configure animated karaoke captions inside 9:16 safe areas
+            → plan message, dialogue & time-coded story matched to reference style
+            → author provider-neutral / Veo-ready prompt package
+            → generate Gemini captions (.srt/.ass) & TTS voiceover (.wav)
             → self-check & prompt QA
-            → deliver prompt package & storyboard
-            → render via Remotion (render_reel.bat) or AI video provider
+            → deliver prompt package (or assemble final MP4 via scripts/assemble_ffmpeg.py)
 ```
 
 ---
@@ -43,8 +41,8 @@ Normalize each user request into a structured `VideoBrief`:
 | `aspect_ratio` | 9:16 vertical (1080×1920) |
 | `key_message` | Derived from brief; keep factual and supportive of local owners |
 | `copy` | None; use only supplied exact strings |
-| `visual_style` | `2d-vector-remotion` (default); `photorealistic-character-ai` only when explicitly requested (must record style override) |
-| `visual_reference` | `Warm Bakery Bag Exchange.png`, `image.png` (for 2D mode); `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4` (structure/pacing reference for photorealistic adult-character mode) |
+| `visual_style` | `2d-vector` (default); `photorealistic-character-ai` only when explicitly requested (must record style override) |
+| `visual_reference` | Dynamically resolved from the active video in `reference/` (newest video file in `reference/`, analyzed via `scripts/analyze_reference.py`); use as a style guide (pacing, composition, transitions, color grading, typography, audio style), never as content to copy |
 | `logo_asset` | `brand/assets/logo/primary-full-colour` or `reverse-white` |
 | `approval_mode` | Automatic prompt review; rendering is not implied |
 
@@ -58,7 +56,7 @@ Read `brand/meelte-brand.json`. Apply:
 - **Palette Tokens:** Dominant pair: **meelTe Orange (`#FEA711`)** and **meelTe Purple (`#743BAA`)**, supported by Lavender (`#F4EFFD`), Charcoal (`#171923`), and White (`#FFFFFF`).
 - **Art Direction (Default):** Polished **2D commercial vector illustration** with smooth shading and clean contours (as seen in `Warm Bakery Bag Exchange.png` and `image.png`).
 - **Banned Styles (Default):** Photorealism, 3D/clay render, AI plastic sheen, generic stock photography, and wireframe emoji placeholders.
-- **Explicit Style Override (`photorealistic-character-ai`):** Per `brand/meelte-brand.json` (`illustration.override_rule`), photorealistic AI character video (using relatable **adult** Indian shopkeepers and shoppers, following the narrative pacing and hook structure of `WhatsApp Video 2026-12-09 at 1.07.14 PM.mp4`) is permitted **only** when the user explicitly requests it. Record the override in the `VideoBrief`, keep meelTe Orange (`#FEA711`) and Purple (`#743BAA`) prominent in app UI, wardrobe/lighting accents, and the end-card, and never fabricate the `meelTe` logo inside a video model.
+- **Explicit Style Override (`photorealistic-character-ai`):** Per `brand/meelte-brand.json` (`illustration.override_rule`), photorealistic AI character video (using relatable **adult** Indian shopkeepers and shoppers, adapting pacing, composition, and hook structure to the active video in `reference/`) is permitted **only** when the user explicitly requests it. Record the override in the `VideoBrief`, keep meelTe Orange (`#FEA711`) and Purple (`#743BAA`) prominent in app UI, wardrobe/lighting accents, and the end-card, and never fabricate the `meelTe` logo inside a video model.
 - **Character Continuity:** When recurring characters appear (e.g., the bearded Indian bakery shopkeeper in purple apron, or recurring adult shopkeeper/shopper characters in natural everyday wear), their wardrobe, skin tone, hair, accessories, and facial features must remain strictly locked across all shots.
 
 ---
