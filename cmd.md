@@ -49,4 +49,7 @@ All scripts use **Python 3** (standard library only, zero `pip` packages) and **
    ```
 6. **final** 
    ```python scripts/generate_veo_shots.py --package outputs/VID-2026-0016/prompt-package-v1.json --overwrite
+
+   python scripts/generate_gemini_audio_captions.py --package outputs/VID-2026-0016/prompt-package-v1.json --audio-only
+   python scripts/assemble_ffmpeg.py --package outputs/VID-2026-0016/prompt-package-v1.json
    ```
