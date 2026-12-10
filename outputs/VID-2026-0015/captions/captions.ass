@@ -12,11 +12,20 @@ Style: Default,Poppins,54,&H00FFFFFF,&H0011A7FE,&H001A1A1A,&H99000000,1,0,0,0,10
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:03.00,Default,,0,0,0,,Parcel toota hai, andar sab choor!
-Dialogue: 0,0:00:03.00,0:00:06.50,Default,,0,0,0,,Toota mug? {\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} download kar le!
-Dialogue: 0,0:00:06.50,0:00:10.00,Default,,0,0,0,,Par photo dekh ke kaise bharosa karun?
-Dialogue: 0,0:00:10.00,0:00:17.00,Default,,0,0,0,,{\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} pe paas ki dukaan ka offer aur address dekh, jaake le!
-Dialogue: 0,0:00:17.00,0:00:25.00,Default,,0,0,0,,Meera Mitti Ghar... pehle haath mein dekh ke loongi!
-Dialogue: 0,0:00:25.00,0:00:29.50,Default,,0,0,0,,Meera ji, {\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} pe yeh mug offer dekha—yehi chahiye tha!
-Dialogue: 0,0:00:29.50,0:00:34.00,Default,,0,0,0,,Khud dekh kar lijiye!
-Dialogue: 0,0:00:34.00,0:00:40.00,Default,,0,0,0,,Download the {\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} app. Now available on Play Store and App Store.
+Dialogue: 0,0:00:00.00,0:00:01.50,Default,,0,0,0,,Parcel toota hai,
+Dialogue: 0,0:00:01.50,0:00:03.00,Default,,0,0,0,,andar sab choor!
+Dialogue: 0,0:00:03.00,0:00:05.00,Default,,0,0,0,,Toota mug?
+Dialogue: 0,0:00:05.00,0:00:06.50,Default,,0,0,0,,{\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} download kar le!
+Dialogue: 0,0:00:06.50,0:00:08.20,Default,,0,0,0,,Par photo dekh ke
+Dialogue: 0,0:00:08.20,0:00:10.00,Default,,0,0,0,,kaise bharosa karun?
+Dialogue: 0,0:00:10.00,0:00:12.50,Default,,0,0,0,,{\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} pe paas ki dukaan ka
+Dialogue: 0,0:00:12.50,0:00:14.80,Default,,0,0,0,,offer aur address dekh,
+Dialogue: 0,0:00:14.80,0:00:17.00,Default,,0,0,0,,jaake le!
+Dialogue: 0,0:00:17.00,0:00:20.00,Default,,0,0,0,,Meera Mitti Ghar...
+Dialogue: 0,0:00:20.00,0:00:25.00,Default,,0,0,0,,pehle haath mein dekh ke loongi!
+Dialogue: 0,0:00:25.00,0:00:27.50,Default,,0,0,0,,Meera ji, {\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} pe
+Dialogue: 0,0:00:27.50,0:00:29.50,Default,,0,0,0,,yeh mug offer dekha—
+Dialogue: 0,0:00:29.50,0:00:31.00,Default,,0,0,0,,yehi chahiye tha!
+Dialogue: 0,0:00:31.00,0:00:34.00,Default,,0,0,0,,Khud dekh kar lijiye!
+Dialogue: 0,0:00:34.00,0:00:36.50,Default,,0,0,0,,Download the {\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} app.
+Dialogue: 0,0:00:36.50,0:00:40.00,Default,,0,0,0,,Now available on Play Store and App Store.

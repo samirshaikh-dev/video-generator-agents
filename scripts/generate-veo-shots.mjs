@@ -51,6 +51,7 @@ function parseArgs(argv) {
     resolution: "720p",
     shotFilter: null,
     withAudio: true,
+    listModels: false,
     dryRun: false,
     overwrite: false,
     pollIntervalMs: 10000,
@@ -66,6 +67,7 @@ function parseArgs(argv) {
     else if (arg === "--resolution" && argv[i + 1]) opts.resolution = argv[++i];
     else if (arg === "--shot" && argv[i + 1]) opts.shotFilter = argv[++i];
     else if (arg === "--no-audio") opts.withAudio = false;
+    else if (arg === "--list-models") opts.listModels = true;
     else if (arg === "--dry-run") opts.dryRun = true;
     else if (arg === "--overwrite") opts.overwrite = true;
     else if (arg === "--help" || arg === "-h") {
@@ -242,6 +244,18 @@ async function main() {
   if (!opts.dryRun && !apiKey) {
     console.error("Missing GEMINI_API_KEY. Set it in your environment or in a local .env file.");
     process.exit(1);
+  }
+
+  if (opts.listModels) {
+    const res = await fetch(`${API_BASE}/models`, { headers: { "x-goog-api-key": apiKey } });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`ListModels error (${res.status}): ${JSON.stringify(data)}`);
+    const veoModels = (data.models || []).filter((m) => /veo|video/i.test(m.name));
+    console.log("Available video/Veo models:", JSON.stringify(veoModels.map((m) => ({
+      name: m.name,
+      methods: m.supportedGenerationMethods,
+    })), null, 2));
+    return;
   }
 
   console.log(`Package: ${path.relative(ROOT_DIR, opts.packagePath)}`);

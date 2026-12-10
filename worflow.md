@@ -40,4 +40,12 @@ node scripts/generate-gemini-audio-captions.mjs --dry-run
 node scripts/generate-gemini-audio-captions.mjs --package outputs/VID-2026-0015/prompt-package-v1.json --overwrite
 ```
 
-> **Note:** To stitch the generated `clips/*.mp4`, `audio/*.wav`, and burn in `captions/captions.ass` locally into a single final MP4, install FFmpeg (e.g., `winget install Gyan.FFmpeg`).
+## Step 4: Assemble Final `1080×1920` MP4 with FFmpeg
+
+Once `clips/shot1.mp4`–`shot4.mp4` (and optional `clips/clip_b.mp4`), `audio/beat_*.wav`, and `captions/captions.ass` are generated, stitch and burn in captions locally with FFmpeg:
+
+```powershell
+node scripts/assemble-ffmpeg.mjs --package outputs/VID-2026-0015/prompt-package-v1.json
+```
+
+This outputs `outputs/<request_id>/<request_id>_gemini_final.mp4`.

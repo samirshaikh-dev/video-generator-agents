@@ -48,7 +48,7 @@ function loadDotEnv(envPath) {
 function parseArgs(argv) {
   const opts = {
     packagePath: DEFAULT_PACKAGE,
-    textModel: process.env.GEMINI_TEXT_MODEL || "gemini-2.5-flash",
+    textModel: process.env.GEMINI_TEXT_MODEL || "gemini-3.5-flash-lite",
     ttsModel: process.env.GEMINI_TTS_MODEL || "gemini-2.5-flash-preview-tts",
     voice: process.env.GEMINI_TTS_VOICE || "Kore",
     captionsOnly: false,
@@ -158,6 +158,18 @@ function fallbackSplitBeats(beats) {
   return segments;
 }
 
+async function fetchWithRetry(url, init, retries = 3) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const res = await fetch(url, init);
+    if (res.status !== 503 && res.status !== 429) return res;
+    if (attempt < retries) {
+      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    } else {
+      return res;
+    }
+  }
+}
+
 async function generateCaptionSegmentsWithGemini({ apiKey, model, beats }) {
   const url = `${API_BASE}/models/${encodeURIComponent(model)}:generateContent`;
   const prompt = `Split each caption beat into crisp, mobile-readable subtitle segments (2 to 6 words per segment) that fit cleanly within the beat's exact start and end timestamps.
@@ -169,7 +181,7 @@ Rules:
 Beats:
 ${JSON.stringify(beats, null, 2)}`;
 
-  const res = await fetch(url, {
+  const res = await fetchWithRetry(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -224,7 +236,7 @@ function pcmToWavBuffer(pcmBuffer, sampleRate = 24000, channels = 1, bitsPerSamp
 
 async function generateTtsWav({ apiKey, model, voice, text, destPath }) {
   const url = `${API_BASE}/models/${encodeURIComponent(model)}:generateContent`;
-  const res = await fetch(url, {
+  const res = await fetchWithRetry(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
