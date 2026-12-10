@@ -8,6 +8,7 @@ commandExecutionPolicy: off
 skills:
   - .agents/skills/sound-design-film
   - .agents/skills/caption-animation
+  - .agents/skills/gemini-veo-pipeline
 ---
 
 # System Prompt

@@ -13,6 +13,7 @@ skills:
   - .agents/skills/video-prompt-engineering
   - .agents/skills/video-quality-review
   - .agents/skills/campaign-series-consistency
+  - .agents/skills/gemini-veo-pipeline
 ---
 
 # System Prompt

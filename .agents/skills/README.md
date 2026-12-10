@@ -27,7 +27,8 @@ post-production. They are not required to create a prompt package.
 
 | Skill | Owns |
 |---|---|
-| [`remotion-motion-graphics`](remotion-motion-graphics/SKILL.md) | Programmatic motion graphics and composition |
+| [`remotion-motion-graphics`](remotion-motion-graphics/SKILL.md) | Legacy motion graphics reference (Remotion removed) |
+| [`gemini-veo-pipeline`](gemini-veo-pipeline/SKILL.md) | Dynamic `reference/` analysis, Veo shots, Gemini TTS/captions, FFmpeg MP4 assembly |
 | [`caption-animation`](caption-animation/SKILL.md) | Word-level animated captions and safe placement |
 | [`ffmpeg-captions-subtitles`](ffmpeg-captions-subtitles/SKILL.md) | Subtitle conversion and burn-in |
 | [`sound-design-film`](sound-design-film/SKILL.md) | SFX, music, voice, and audio layering |

@@ -30,11 +30,11 @@ and an authorized provider integration is explicitly available.
 
 ## Current limitation
 
-No video provider adapter is currently configured. If no adapter or authorized
-video-generation tool is actually available, return
-`VideoGenerationResult.status: "failed"` with a specific
-`"no video provider configured"` error and stop. Do not simulate a provider
-call or create a placeholder asset.
+When `GEMINI_API_KEY` and an enabled Veo model are configured in `.env`, use
+`scripts/generate_veo_shots.py` (following `.agents/skills/gemini-veo-pipeline/SKILL.md`).
+If no authorized model or adapter is available, return
+`VideoGenerationResult.status: "failed"` with the exact error and stop.
+Do not simulate a provider call or create a placeholder asset.
 
 ## Before any configured call
 

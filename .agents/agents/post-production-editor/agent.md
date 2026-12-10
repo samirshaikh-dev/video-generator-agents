@@ -8,6 +8,7 @@ commandExecutionPolicy: ask
 skills:
   - .agents/skills/video-editing
   - .agents/skills/ffmpeg-captions-subtitles
+  - .agents/skills/gemini-veo-pipeline
 ---
 
 # System Prompt
