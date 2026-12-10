@@ -1,0 +1,220 @@
+{
+  "request_id": "VID-2026-0016",
+  "title": "Discount Dhamaka — meelTe App Promotion",
+  "prompt_version": "v1",
+  "status": "qa_passed_with_notes",
+  "platform": "Instagram Reels / YouTube Shorts",
+  "target_aspect_ratio": "9:16",
+  "target_resolution": "1080x1920",
+  "target_fps": 30,
+  "duration_seconds": 40.0,
+  "visual_style": "photorealistic-character-ai",
+  "style_override": {
+    "illustration_override_rule": true,
+    "reason": "Explicit photorealistic-character-ai reel requested from script.md (VID-2026-0016), using adult Indian characters Ramesh (27) and Vikram (28) in everyday attire.",
+    "logo_status": "logo pending (no approved logo asset in brand/assets/logo/; reserve clean zone on end_card and never let video model invent logo)"
+  },
+  "brand_tokens": {
+    "orange": "#FEA711",
+    "purple": "#743BAA",
+    "lavender": "#F4EFFD",
+    "charcoal": "#171923",
+    "white": "#FFFFFF"
+  },
+  "shared_continuity_lock": {
+    "settings": {
+      "hot_room": "Warm, sunlit Indian bachelor apartment room with an old sluggish ceiling fan overhead, a wooden chair, and a small side table with silver bike keys.",
+      "shop_exterior": "Daytime Indian neighbourhood electrical and fan shopfront ('Tez Hawa Fan Corner') with ceiling fans displayed near the entrance.",
+      "cool_room": "Same warm Indian bachelor apartment room, now with a crisp new white ceiling fan spinning smoothly overhead."
+    },
+    "characters": [
+      {
+        "name": "Ramesh",
+        "age": "27",
+        "appearance": "Relatable adult Indian male, short dark hair, clean everyday look, natural expressive face.",
+        "wardrobe": "Casual light-grey cotton t-shirt.",
+        "props": "Small cotton towel, smartphone (screen facing away from camera), silver bike keys, boxed ceiling fan."
+      },
+      {
+        "name": "Vikram",
+        "age": "28",
+        "appearance": "Relatable adult Indian male, short dark hair, friendly relaxed expression.",
+        "wardrobe": "Casual navy cotton t-shirt.",
+        "props": "Cold glass of nimbu-pani with ice and lemon slice."
+      }
+    ]
+  },
+  "audio_instructions": {
+    "language": "Hinglish dialogue with English closing voiceover",
+    "brand_pronunciation_phonetic": "Milday",
+    "music_ducking_db": -12,
+    "notes": "Prioritize clear spoken dialogue and natural room foley; cut music to silence at 34.0s for the 6s closing store-download voiceover."
+  },
+  "caption_plan": {
+    "safe_area_y_px": [1200, 1360],
+    "overlay_beats": [
+      {
+        "id": "b1",
+        "start": 0.0,
+        "end": 3.0,
+        "speaker": "Ramesh",
+        "caption": "Fan ₹2,995?! Bhai, budget nahi hai."
+      },
+      {
+        "id": "b2",
+        "start": 3.0,
+        "end": 10.0,
+        "speaker": "Vikram",
+        "caption": "Itni garmi! meelTe download kar—paas ki dukaanon pe fan offers chal rahe hain."
+      },
+      {
+        "id": "b3",
+        "start": 10.0,
+        "end": 17.0,
+        "speaker": "Ramesh",
+        "caption": "Sach mein? Dekhta hoon meelTe pe koi sasta fan offer hai kya!"
+      },
+      {
+        "id": "b4",
+        "start": 17.0,
+        "end": 25.0,
+        "speaker": "Ramesh (VO)",
+        "caption": "28% OFF! ₹2,150 mein, sirf 2.5 km door!"
+      },
+      {
+        "id": "b5",
+        "start": 25.0,
+        "end": 28.0,
+        "speaker": "Ramesh",
+        "caption": "Abhi leke aata hoon!"
+      },
+      {
+        "id": "b6",
+        "start": 28.0,
+        "end": 34.0,
+        "speaker": "Ramesh",
+        "caption": "Ahh... meelTe ka fan, ekdum thandak!"
+      },
+      {
+        "id": "b7",
+        "start": 34.0,
+        "end": 40.0,
+        "speaker": "Voiceover",
+        "caption": "Download the meelTe app. Now available on Play Store and App Store."
+      }
+    ]
+  },
+  "shot_plan": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "end": 3.0,
+      "duration": 3.0,
+      "renderer": "model",
+      "setting": "hot_room",
+      "framing": "Low-angle vertical 9:16 shot tilting down from a sluggish ceiling fan to Ramesh seated in a wooden chair.",
+      "action": "Ramesh wipes sweat from his forehead with a towel while staring in sticker shock at his smartphone (screen facing away from camera) and speaks his line.",
+      "camera": "Smooth vertical tilt-down from ceiling fan blades to medium close-up of Ramesh."
+    },
+    {
+      "id": "s2",
+      "start": 3.0,
+      "end": 10.0,
+      "duration": 7.0,
+      "renderer": "model",
+      "setting": "hot_room",
+      "framing": "Medium two-shot in the warm sunlit bachelor apartment room.",
+      "action": "Vikram walks past holding a cold glass of nimbu-pani, chuckles warmly, and gestures casually toward Ramesh's smartphone while speaking. Ramesh listens attentively with mouth closed and nods.",
+      "camera": "Static medium two-shot with subtle handheld commercial warmth."
+    },
+    {
+      "id": "s3",
+      "start": 10.0,
+      "end": 17.0,
+      "duration": 7.0,
+      "renderer": "model",
+      "setting": "hot_room",
+      "framing": "Medium close-up of Ramesh seated in the hot room.",
+      "action": "Ramesh wipes his brow hopefully, looks down at his smartphone (screen facing away from camera), and speaks excitedly as he prepares to check the app.",
+      "camera": "Slow subtle push-in on Ramesh's hopeful expression."
+    },
+    {
+      "id": "s4",
+      "start": 17.0,
+      "end": 25.0,
+      "duration": 8.0,
+      "renderer": "real_app_recording",
+      "setting": "app_screen",
+      "framing": "Full-screen 9:16 meelTe app recording (Clip J).",
+      "action": "Clean hold and zoom on Tez Hawa Fan Corner (2.5 km away) ceiling fan offer: struck-through ₹2,995, green 28% OFF badge, ₹2,150, and small Representative offer tag.",
+      "camera": "Deterministic screen recording zoom."
+    },
+    {
+      "id": "s5",
+      "start": 25.0,
+      "end": 28.0,
+      "duration": 3.0,
+      "renderer": "model",
+      "setting": "shop_exterior",
+      "framing": "Medium dynamic 9:16 shot from side table to neighbourhood shopfront.",
+      "action": "Ramesh snatches silver bike keys off the side table, then steps out of a daytime neighbourhood electrical shop carrying a boxed ceiling fan with an energetic smile.",
+      "camera": "Brisk cut from apartment side table to daytime shop exterior."
+    },
+    {
+      "id": "s6",
+      "start": 28.0,
+      "end": 34.0,
+      "duration": 6.0,
+      "renderer": "model",
+      "setting": "cool_room",
+      "framing": "Medium shot in Ramesh's apartment room.",
+      "action": "A crisp new white ceiling fan spins smoothly overhead as Ramesh leans back in his wooden chair, eyes closed in cool relief, smiling and speaking his line.",
+      "camera": "Gentle upward-angled medium shot showing both the spinning white fan and Ramesh relaxing."
+    },
+    {
+      "id": "s7",
+      "start": 34.0,
+      "end": 40.0,
+      "duration": 6.0,
+      "renderer": "end_card",
+      "setting": "brand_end_card",
+      "framing": "9:16 branded purple (#743BAA) and orange (#FEA711) end card.",
+      "action": "Static hold on 'Download meelTe', official Play Store & App Store cue, and reserved logo zone (logo pending).",
+      "camera": "Static."
+    }
+  ],
+  "per_shot_ai_prompts": [
+    {
+      "shot_id": "s1",
+      "prompt": "Aspect Ratio: 9:16 vertical video. Photorealistic live-action Indian commercial, cinematic 4K, warm sunlit indoor lighting. Setting: Warm, sunlit Indian bachelor apartment room with an old sluggish dusty ceiling fan overhead, a wooden chair, and a small side table with silver bike keys. Character: Ramesh (27, Indian male, short dark hair, casual light-grey cotton t-shirt) holding a small cotton towel and smartphone (screen facing away from camera). Action & Camera: Low-angle shot tilting down from the slow, wobbling ceiling fan blades to Ramesh wiping sweat from his forehead in sticker shock while looking at his phone. Strict Rule: NO text overlays, NO subtitles, NO logos, NO watermarks, NO readable phone UI screens."
+    },
+    {
+      "shot_id": "s2",
+      "prompt": "Aspect Ratio: 9:16 vertical video. Photorealistic live-action Indian commercial, cinematic 4K, warm sunlit indoor lighting. Setting: Same warm Indian bachelor apartment room. Characters: Ramesh (27, Indian male, casual light-grey cotton t-shirt, seated, holding smartphone screen facing away from camera) and Vikram (28, Indian male, casual navy cotton t-shirt, holding a cold glass of nimbu-pani with ice and lemon). Action & Camera: Medium two-shot. Vikram walks past sipping his cold nimbu-pani, chuckles warmly, and gestures casually toward Ramesh's phone while speaking. Ramesh keeps his mouth closed, listens attentively, and nods. Strict Rule: NO text overlays, NO subtitles, NO logos, NO watermarks, NO readable phone UI screens."
+    },
+    {
+      "shot_id": "s3",
+      "prompt": "Aspect Ratio: 9:16 vertical video. Photorealistic live-action Indian commercial, cinematic 4K, warm sunlit indoor lighting. Setting: Same warm Indian bachelor apartment room. Character: Ramesh (27, Indian male, casual light-grey cotton t-shirt) seated in his wooden chair with his smartphone (screen facing away from camera). Action & Camera: Medium close-up with a slow push-in as Ramesh wipes his forehead hopefully, smiles slightly, and looks down at his phone while speaking. Strict Rule: NO text overlays, NO subtitles, NO logos, NO watermarks, NO readable phone UI screens."
+    },
+    {
+      "shot_id": "s5",
+      "prompt": "Aspect Ratio: 9:16 vertical video. Photorealistic live-action Indian commercial, cinematic 4K, bright natural daylight. Setting: Starts at the wooden side table in Ramesh's apartment room and cuts to a daytime Indian neighbourhood electrical and fan shopfront with ceiling fans displayed near the entrance. Character: Ramesh (27, Indian male, casual light-grey cotton t-shirt). Action & Camera: Brisk energetic shot of Ramesh snatching silver bike keys off the side table, followed by a daytime exterior shot of him stepping out of the electrical shop carrying a boxed ceiling fan with an excited smile. Strict Rule: NO text overlays, NO subtitles, NO logos, NO watermarks, NO garbled signboard text."
+    },
+    {
+      "shot_id": "s6",
+      "prompt": "Aspect Ratio: 9:16 vertical video. Photorealistic live-action Indian commercial, cinematic 4K, warm breezy indoor lighting. Setting: Same Indian bachelor apartment room, now refreshed with a crisp new white ceiling fan spinning smoothly overhead. Character: Ramesh (27, Indian male, casual light-grey cotton t-shirt) seated in his wooden chair. Action & Camera: Medium shot showing the fast-spinning new white ceiling fan overhead and Ramesh leaning back in his chair with eyes closed in cool, contented relief while speaking his line. Strict Rule: NO text overlays, NO subtitles, NO logos, NO watermarks."
+    }
+  ],
+  "negative_constraints": [
+    "No AI-rendered text, subtitles, prices, or readable phone screens",
+    "No fabricated meelTe logo or corner watermarks",
+    "No Amazon or Flipkart UI",
+    "No underage characters",
+    "No wardrobe or face drift across shots"
+  ],
+  "known_limitations": [
+    "Seasonal hold (checked 10 Dec 2026): Ceiling-fan heat story is off-season for Ranchi/Gaya (winter) and mild Bengaluru in December; hold for March-June summer.",
+    "Representative offer: Tez Hawa Fan Corner is a test ad unless kept live in the app; Clip J displays 'Representative offer'.",
+    "Logo pending: No approved logo file in brand/assets/logo/; end card uses text wordmark placeholder."
+  ]
+}

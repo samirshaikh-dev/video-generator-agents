@@ -68,7 +68,9 @@ def download_file(url: str, api_key: str, dest: Path) -> None:
         raise RuntimeError(f"Download failed ({err.code}) for {url}: {body}") from err
 
 
-def map_veo_duration(target_seconds: float) -> int:
+def map_veo_duration(target_seconds: float, is_omni: bool = False) -> int:
+    if is_omni:
+        return max(3, min(15, round(target_seconds)))
     if target_seconds <= 4:
         return 4
     if target_seconds <= 6:
@@ -137,13 +139,91 @@ def build_shot_prompt(pkg: dict, shot: dict, with_audio: bool) -> str:
     return "\n\n".join(parts)
 
 
+def extract_omni_video_uri(resp: dict) -> str | None:
+    for step in resp.get("steps", []):
+        if step.get("type") == "model_output":
+            for item in step.get("content", []):
+                if item.get("type") == "video" and item.get("uri"):
+                    return item["uri"]
+    for item in resp.get("outputs", []):
+        if item.get("type") == "video" and item.get("uri"):
+            return item["uri"]
+    return None
+
+
+def generate_omni_shot(
+    api_key: str,
+    model: str,
+    prompt: str,
+    aspect_ratio: str,
+    resolution: str,
+    duration_sec: int,
+    dest_path: Path,
+) -> None:
+    payload = {
+        "model": model,
+        "input": [{"type": "text", "text": prompt}],
+        "response_format": {
+            "type": "video",
+            "delivery": "uri",
+            "aspect_ratio": aspect_ratio,
+            "duration": f"{duration_sec}s",
+            "resolution": resolution,
+        },
+    }
+    resp = http_json(f"{API_BASE}/interactions", api_key, payload, timeout=600)
+    interaction_id = resp.get("id")
+    status = str(resp.get("status", "")).lower()
+
+    if interaction_id and status in ("in_progress", "queued", "running", "pending"):
+        deadline = time.time() + 600
+        while time.time() < deadline:
+            time.sleep(10)
+            resp = http_json(f"{API_BASE}/interactions/{urllib.parse.quote(interaction_id, safe='')}", api_key, timeout=60)
+            status = str(resp.get("status", "")).lower()
+            if status in ("completed", "succeeded", "done") or extract_omni_video_uri(resp):
+                break
+            if status in ("failed", "cancelled", "error"):
+                raise RuntimeError(f"Interaction {interaction_id} failed: {resp.get('error') or resp}")
+            print(".", end="", flush=True)
+        else:
+            raise TimeoutError(f"Timed out waiting for interaction {interaction_id}")
+
+    video_uri = extract_omni_video_uri(resp)
+    if not video_uri:
+        raise RuntimeError(f"No video URI returned from {model}: {resp}")
+
+    file_match = re.search(r"files/([a-zA-Z0-9_-]+)", video_uri)
+    if file_match:
+        file_id = file_match.group(1)
+        deadline = time.time() + 180
+        while time.time() < deadline:
+            meta = http_json(f"{API_BASE}/files/{file_id}", api_key, timeout=60)
+            state = str(meta.get("state", "")).upper()
+            if state == "ACTIVE":
+                break
+            if state == "FAILED":
+                raise RuntimeError(f"Generated file {file_id} failed processing: {meta}")
+            time.sleep(3)
+        download_url = f"{API_BASE}/files/{file_id}:download?alt=media"
+        download_file(download_url, api_key, dest_path)
+    else:
+        download_file(video_uri, api_key, dest_path)
+
+
 def main() -> None:
     load_dotenv(ROOT_DIR / ".env")
 
-    parser = argparse.ArgumentParser(description="Generate Veo character shots from a meelTe prompt package.")
+    env_model = os.environ.get("VEO_MODEL", "").strip()
+    if not env_model or env_model in ("veo-3.1-generate-preview", "veo-3.1-fast-generate-preview", "veo-3.1-lite-generate-preview"):
+        default_model = "gemini-omni-1.2-flash"
+    else:
+        default_model = env_model
+
+    parser = argparse.ArgumentParser(description="Generate character shots via Gemini Omni / Veo from a meelTe prompt package.")
     parser.add_argument("--package", type=Path, default=DEFAULT_PACKAGE, help="Prompt package JSON path")
     parser.add_argument("--out-dir", type=Path, default=None, help="Output directory (default: outputs/<request_id>/clips)")
-    parser.add_argument("--model", default=os.environ.get("VEO_MODEL", "veo-3.1-generate-preview"), help="Veo model name")
+    parser.add_argument("--model", default=default_model, help="Video model name (default: gemini-omni-1.2-flash)")
     parser.add_argument("--aspect-ratio", default=None, help="Override aspectRatio (default from package, e.g. 9:16)")
     parser.add_argument("--resolution", default="720p", help="Video resolution (720p or 1080p)")
     parser.add_argument("--shot", dest="shot_filter", default=None, help="Generate only one shot id (e.g. s1 or shot1)")
@@ -163,7 +243,7 @@ def main() -> None:
         veo_models = [
             {"name": m.get("name"), "methods": m.get("supportedGenerationMethods")}
             for m in data.get("models", [])
-            if re.search(r"veo|video", m.get("name", ""), re.IGNORECASE)
+            if re.search(r"veo|video|omni", m.get("name", ""), re.IGNORECASE)
         ]
         print("Available video/Veo models:", json.dumps(veo_models, indent=2))
         return
@@ -196,11 +276,12 @@ def main() -> None:
     print(f"Model:   {args.model} | Aspect Ratio: {aspect_ratio} | Resolution: {args.resolution} | Audio: {not args.no_audio}")
     print(f"Shots:   {', '.join(s.get('id', '') for s in selected)}\n")
 
+    is_omni = "omni" in args.model.lower()
     for i, shot in enumerate(selected):
         shot_id = shot.get("id", f"s{i + 1}")
         file_name = output_filename(shot_id, i)
         dest_path = out_dir / file_name
-        duration_sec = map_veo_duration(float(shot.get("duration") or 6))
+        duration_sec = map_veo_duration(float(shot.get("duration") or 6), is_omni=is_omni)
         prompt = build_shot_prompt(pkg, shot, with_audio=not args.no_audio)
 
         if dest_path.exists() and not args.overwrite and not args.dry_run:
@@ -214,6 +295,21 @@ def main() -> None:
             continue
 
         print(f"[gen] {shot_id} -> {file_name} ({duration_sec}s) ", end="", flush=True)
+        if is_omni:
+            if pkg.get("negative_prompt"):
+                prompt = f"{prompt}\n\nNegative constraints: {pkg['negative_prompt']}"
+            generate_omni_shot(
+                api_key=api_key,
+                model=args.model,
+                prompt=prompt,
+                aspect_ratio=aspect_ratio,
+                resolution=args.resolution,
+                duration_sec=duration_sec,
+                dest_path=dest_path,
+            )
+            print(" done.")
+            print(f"[saved] {dest_path.relative_to(ROOT_DIR)}")
+            continue
         url = f"{API_BASE}/models/{urllib.parse.quote(args.model, safe='')}:predictLongRunning"
         params = {
             "sampleCount": 1,

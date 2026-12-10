@@ -1,0 +1,51 @@
+[
+  {
+    "beat": 1,
+    "start": 0.0,
+    "end": 3.0,
+    "spoken_text": "Fan \u20b92,995?! Bhai, budget nahi hai.",
+    "file": "beat_1.wav"
+  },
+  {
+    "beat": 2,
+    "start": 3.0,
+    "end": 10.0,
+    "spoken_text": "Itni garmi! Milday download kar\u2014paas ki dukaanon pe fan offers chal rahe hain.",
+    "file": "beat_2.wav"
+  },
+  {
+    "beat": 3,
+    "start": 10.0,
+    "end": 17.0,
+    "spoken_text": "Sach mein? Dekhta hoon Milday pe koi sasta fan offer hai kya!",
+    "file": "beat_3.wav"
+  },
+  {
+    "beat": 4,
+    "start": 17.0,
+    "end": 25.0,
+    "spoken_text": "28% OFF! \u20b92,150 mein, sirf 2.5 km door!",
+    "file": "beat_4.wav"
+  },
+  {
+    "beat": 5,
+    "start": 25.0,
+    "end": 28.0,
+    "spoken_text": "Abhi leke aata hoon!",
+    "file": "beat_5.wav"
+  },
+  {
+    "beat": 6,
+    "start": 28.0,
+    "end": 34.0,
+    "spoken_text": "Ahh... Milday ka fan, ekdum thandak!",
+    "file": "beat_6.wav"
+  },
+  {
+    "beat": 7,
+    "start": 34.0,
+    "end": 40.0,
+    "spoken_text": "Download the Milday app. Now available on Play Store and App Store.",
+    "file": "beat_7.wav"
+  }
+]

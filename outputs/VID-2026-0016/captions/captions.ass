@@ -1,0 +1,28 @@
+[Script Info]
+Title: meelTe 9:16 Safe-Area Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Poppins,54,&H00FFFFFF,&H0011A7FE,&H001A1A1A,&H99000000,1,0,0,0,100,100,0,0,1,4,2,2,80,80,620,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.50,Default,,0,0,0,,Fan ₹2,995?!
+Dialogue: 0,0:00:01.50,0:00:03.00,Default,,0,0,0,,Bhai, budget nahi hai.
+Dialogue: 0,0:00:03.00,0:00:04.50,Default,,0,0,0,,Itni garmi!
+Dialogue: 0,0:00:04.50,0:00:07.00,Default,,0,0,0,,{\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} download kar—
+Dialogue: 0,0:00:07.00,0:00:10.00,Default,,0,0,0,,paas ki dukaanon pe fan offers chal rahe hain.
+Dialogue: 0,0:00:10.00,0:00:12.00,Default,,0,0,0,,Sach mein?
+Dialogue: 0,0:00:12.00,0:00:17.00,Default,,0,0,0,,Dekhta hoon {\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} pe koi sasta fan offer hai kya!
+Dialogue: 0,0:00:17.00,0:00:20.00,Default,,0,0,0,,28% OFF!
+Dialogue: 0,0:00:20.00,0:00:25.00,Default,,0,0,0,,₹2,150 mein, sirf 2.5 km door!
+Dialogue: 0,0:00:25.00,0:00:28.00,Default,,0,0,0,,Abhi leke aata hoon!
+Dialogue: 0,0:00:28.00,0:00:31.00,Default,,0,0,0,,Ahh... {\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} ka fan,
+Dialogue: 0,0:00:31.00,0:00:34.00,Default,,0,0,0,,ekdum thandak!
+Dialogue: 0,0:00:34.00,0:00:37.00,Default,,0,0,0,,Download the {\c&H0011A7FE&}meelTe{\c&H00FFFFFF&} app.
+Dialogue: 0,0:00:37.00,0:00:40.00,Default,,0,0,0,,Now available on Play Store and App Store.
