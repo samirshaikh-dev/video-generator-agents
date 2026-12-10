@@ -1,8 +1,6 @@
 # Repository-wide ignores for the meelTe video-prompt workspace.
 # Tracked by design: pipeline.md, req.txt, brand/, .agents/, .opencode/,
-# .claude/, outputs/, remotion-project/src, remotion-project/public,
-# package-lock.json, skills-lock.json.
-# remotion-project/.gitignore still applies to the nested Remotion app.
+# .claude/, outputs/, scripts/, skills-lock.json.
 
 # --- OS and editor noise ---
 .DS_Store

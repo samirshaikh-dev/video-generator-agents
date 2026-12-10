@@ -1,0 +1,44 @@
+[
+  {
+    "beat": 1,
+    "start": 0,
+    "end": 3,
+    "spoken_text": "Parcel toota hai, andar sab choor!",
+    "file": "beat_1.wav"
+  },
+  {
+    "beat": 2,
+    "start": 3,
+    "end": 10,
+    "spoken_text": "Toota mug? Milday download kar le! ... Par photo dekh ke kaise bharosa karun?",
+    "file": "beat_2.wav"
+  },
+  {
+    "beat": 3,
+    "start": 10,
+    "end": 17,
+    "spoken_text": "Milday pe paas ki dukaan ka offer aur address dekh, jaake le!",
+    "file": "beat_3.wav"
+  },
+  {
+    "beat": 4,
+    "start": 17,
+    "end": 25,
+    "spoken_text": "Meera Mitti Ghar... pehle haath mein dekh ke loongi!",
+    "file": "beat_4.wav"
+  },
+  {
+    "beat": 5,
+    "start": 25,
+    "end": 34,
+    "spoken_text": "Meera ji, Milday pe yeh mug offer dekha—yehi chahiye tha! ... Khud dekh kar lijiye!",
+    "file": "beat_5.wav"
+  },
+  {
+    "beat": 6,
+    "start": 34,
+    "end": 40,
+    "spoken_text": "Download the Milday app. Now available on Play Store and App Store.",
+    "file": "beat_6.wav"
+  }
+]
