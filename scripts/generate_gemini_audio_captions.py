@@ -174,7 +174,13 @@ def generate_caption_segments_with_gemini(api_key: str, model: str, beats: list[
 
 def generate_tts_wav(api_key: str, model: str, voice: str, text: str, dest_path: Path) -> None:
     fallback_models = [model]
-    for alt in ("gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"):
+    for alt in (
+        "gemini-3.8-flash-tts",
+        "gemini-3.8-flash-lite-tts",
+        "gemini-3.1-flash-tts-preview",
+        "gemini-2.5-flash-preview-tts",
+        "gemini-2.5-pro-preview-tts",
+    ):
         if alt not in fallback_models:
             fallback_models.append(alt)
 
