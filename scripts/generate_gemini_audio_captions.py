@@ -202,7 +202,7 @@ def generate_tts_wav(api_key: str, model: str, voice: str, text: str, dest_path:
                 time.sleep(2.0 * (attempt + 1))
             except RuntimeError as err:
                 last_err = err
-                if "429" in str(err) or "404" in str(err) or "RESOURCE_EXHAUSTED" in str(err):
+                if any(tok in str(err) for tok in ("429", "404", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE")):
                     print(f"[tts fallback] {candidate_model} failed ({err}); trying next model...", file=sys.stderr)
                     break
                 raise
