@@ -16,11 +16,11 @@ Use this 3-step workflow to turn a script (such as [`script.md`](script.md)) int
 1. Copy `.env.example` to `.env` and set your `GEMINI_API_KEY` (paid/billed Gemini API tier with Veo access).
 2. Preview the shot prompts without calling the API:
    ```powershell
-   node scripts/generate-veo-shots.mjs --dry-run
+   python scripts/generate_veo_shots.py --dry-run
    ```
 3. Generate `shot1.mp4`–`shot4.mp4` (with synchronized Hinglish dialogue & natural room foley) into `outputs/<request_id>/clips/`:
    ```powershell
-   node scripts/generate-veo-shots.mjs --package outputs/VID-2026-0015/prompt-package-v1.json --overwrite
+   python scripts/generate_veo_shots.py --package outputs/VID-2026-0015/prompt-package-v1.json --overwrite
    ```
    *(Pass `--no-audio` if you prefer to replace the dialogue with separate Gemini TTS audio in Step 3.)*
 
@@ -28,16 +28,16 @@ Use this 3-step workflow to turn a script (such as [`script.md`](script.md)) int
 
 ## Step 3: Generate Captions & Voiceover Sound via Gemini
 
-Use `scripts/generate-gemini-audio-captions.mjs` to generate:
-- **Captions:** `outputs/<request_id>/captions/captions.srt` and `9:16` safe-area styled `captions.ass` (`Y: 1200–1360px`, meelTe `#FEA711` / `#FFFFFF` palette) via `gemini-2.5-flash`.
+Use `scripts/generate_gemini_audio_captions.py` to generate:
+- **Captions:** `outputs/<request_id>/captions/captions.srt` and `9:16` safe-area styled `captions.ass` (`Y: 1200–1360px`, meelTe `#FEA711` / `#FFFFFF` palette) via `gemini-3.5-flash-lite`.
 - **Voiceover Audio:** Per-beat `.wav` files (`beat_1.wav`, ...) via `gemini-2.5-flash-preview-tts` (pronouncing `meelTe` phonetically as `"Milday"`).
 
 ```powershell
 # Preview locally without API calls:
-node scripts/generate-gemini-audio-captions.mjs --dry-run
+python scripts/generate_gemini_audio_captions.py --dry-run
 
 # Generate live captions + TTS voiceover audio with Gemini:
-node scripts/generate-gemini-audio-captions.mjs --package outputs/VID-2026-0015/prompt-package-v1.json --overwrite
+python scripts/generate_gemini_audio_captions.py --package outputs/VID-2026-0015/prompt-package-v1.json --overwrite
 ```
 
 ## Step 4: Assemble Final `1080×1920` MP4 with FFmpeg
@@ -45,7 +45,7 @@ node scripts/generate-gemini-audio-captions.mjs --package outputs/VID-2026-0015/
 Once `clips/shot1.mp4`–`shot4.mp4` (and optional `clips/clip_b.mp4`), `audio/beat_*.wav`, and `captions/captions.ass` are generated, stitch and burn in captions locally with FFmpeg:
 
 ```powershell
-node scripts/assemble-ffmpeg.mjs --package outputs/VID-2026-0015/prompt-package-v1.json
+python scripts/assemble_ffmpeg.py --package outputs/VID-2026-0015/prompt-package-v1.json
 ```
 
 This outputs `outputs/<request_id>/<request_id>_gemini_final.mp4`.
